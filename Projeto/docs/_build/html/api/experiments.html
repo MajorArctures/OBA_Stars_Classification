@@ -1,0 +1,725 @@
+<!doctype html>
+<html class="no-js" lang="pt-BR" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Índice" href="../genindex.html"><link rel="search" title="Buscar" href="../search.html"><link rel="prev" title="rf_oba_stars.pipeline" href="pipeline.html">
+        <link rel="prefetch" href="../_static/logo.svg" as="image">
+        <link rel="prefetch" href="../_static/logo.svg" as="image">
+
+    <link rel="shortcut icon" href="../_static/logo.svg"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>rf_oba_stars.experiments - rf_oba_stars v0.7.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=c309799c" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=9269acca" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #0d1117;
+  --color-code-foreground: #e6edf3;
+  --font-stack: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-stack--monospace: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+  --color-brand-primary: #373256;
+  --color-brand-content: #373256;
+  --color-brand-visited: #373256;
+  --color-foreground-primary: #0D1826;
+  --color-foreground-secondary: #373256;
+  --color-background-primary: #FFFFFF;
+  --color-background-secondary: #FCF1F1;
+  --color-background-hover: #F9DFDF;
+  --color-background-border: #EBD3D0;
+  --color-sidebar-background: #FCF1F1;
+  --color-sidebar-background-border: #EBD3D0;
+  --color-sidebar-brand-text: #373256;
+  --color-sidebar-caption-text: #8A6A60;
+  --color-sidebar-link-text--top-level: #373256;
+  --color-sidebar-item-background--current: #F9DFDF;
+  --color-sidebar-item-background--hover: #F9DFDF;
+  --color-highlighted-background: #ABDFED;
+  --color-inline-code-background: #F9DFDF;
+  --color-api-name: #373256;
+  --color-api-pre-name: #4895D9;
+  --color-api-background: #EEF7FB;
+  --color-api-background-hover: #ABDFED;
+  --color-admonition-title--note: #4895D9;
+  --color-admonition-title-background--note: #E3F3F9;
+  --color-admonition-title--warning: #C98A1E;
+  --color-admonition-title-background--warning: #FDF0D8;
+  --color-admonition-title--tip: #A87866;
+  --color-admonition-title-background--tip: #F6EAE5;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #0d1117;
+  --color-code-foreground: #e6edf3;
+  --color-brand-primary: #F5BA53;
+  --color-brand-content: #ABDFED;
+  --color-brand-visited: #D4AA9B;
+  --color-foreground-primary: #F3ECEE;
+  --color-foreground-secondary: #D4AA9B;
+  --color-background-primary: #0D1826;
+  --color-background-secondary: #112240;
+  --color-background-hover: #373256;
+  --color-background-border: #26355A;
+  --color-sidebar-background: #112240;
+  --color-sidebar-background-border: #26355A;
+  --color-sidebar-brand-text: #F9DFDF;
+  --color-sidebar-caption-text: #D4AA9B;
+  --color-sidebar-link-text--top-level: #F9DFDF;
+  --color-sidebar-item-background--current: #373256;
+  --color-sidebar-item-background--hover: #373256;
+  --color-highlighted-background: #373256;
+  --color-inline-code-background: #1B2D52;
+  --color-api-name: #F5BA53;
+  --color-api-pre-name: #ABDFED;
+  --color-api-background: #112240;
+  --color-api-background-hover: #373256;
+  --color-admonition-title--note: #4895D9;
+  --color-admonition-title-background--note: #15305A;
+  --color-admonition-title--warning: #F5BA53;
+  --color-admonition-title-background--warning: #3A2E1A;
+  --color-admonition-title--tip: #D4AA9B;
+  --color-admonition-title-background--tip: #33283A;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #0d1117;
+  --color-code-foreground: #e6edf3;
+  --color-brand-primary: #F5BA53;
+  --color-brand-content: #ABDFED;
+  --color-brand-visited: #D4AA9B;
+  --color-foreground-primary: #F3ECEE;
+  --color-foreground-secondary: #D4AA9B;
+  --color-background-primary: #0D1826;
+  --color-background-secondary: #112240;
+  --color-background-hover: #373256;
+  --color-background-border: #26355A;
+  --color-sidebar-background: #112240;
+  --color-sidebar-background-border: #26355A;
+  --color-sidebar-brand-text: #F9DFDF;
+  --color-sidebar-caption-text: #D4AA9B;
+  --color-sidebar-link-text--top-level: #F9DFDF;
+  --color-sidebar-item-background--current: #373256;
+  --color-sidebar-item-background--hover: #373256;
+  --color-highlighted-background: #373256;
+  --color-inline-code-background: #1B2D52;
+  --color-api-name: #F5BA53;
+  --color-api-pre-name: #ABDFED;
+  --color-api-background: #112240;
+  --color-api-background-hover: #373256;
+  --color-admonition-title--note: #4895D9;
+  --color-admonition-title-background--note: #15305A;
+  --color-admonition-title--warning: #F5BA53;
+  --color-admonition-title-background--warning: #3A2E1A;
+  --color-admonition-title--tip: #D4AA9B;
+  --color-admonition-title-background--tip: #33283A;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">rf_oba_stars <span class='versao'>v0.7.0</span></div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../_static/logo.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../_static/logo.svg" alt="Dark Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">rf_oba_stars <span class='versao'>v0.7.0</span></span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Buscar" name="q" aria-label="Buscar">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Guia</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../guia/instalacao.html">Instalação</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guia/uso.html">Uso rápido</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guia/metodologia.html">Metodologia</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Referência da API</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">Referência da API</a><input aria-label="Toggle navigation of Referência da API" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="config.html">rf_oba_stars.config</a></li>
+<li class="toctree-l2"><a class="reference internal" href="spectra.html">rf_oba_stars.spectra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="correction.html">rf_oba_stars.correction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html">rf_oba_stars.features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="preprocessing.html">rf_oba_stars.preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="eda.html">rf_oba_stars.eda</a></li>
+<li class="toctree-l2"><a class="reference internal" href="feature_pipeline.html">rf_oba_stars.feature_pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data.html">rf_oba_stars.data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="splitting.html">rf_oba_stars.splitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.html">rf_oba_stars.model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation.html">rf_oba_stars.evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pipeline.html">rf_oba_stars.pipeline</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">rf_oba_stars.experiments</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../_sources/api/experiments.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="module-rf_oba_stars.experiments">
+<span id="rf-oba-stars-experiments"></span><h1>rf_oba_stars.experiments<a class="headerlink" href="#module-rf_oba_stars.experiments" title="Link para este cabeçalho">¶</a></h1>
+<p>Experimentos comparativos, curvas de aprendizado e registro em disco.</p>
+<p>Reúne as ferramentas de comparação sistemática entre configurações do
+modelo: varredura de conjuntos de atributos, varredura de
+hiperparâmetros, curva de aprendizado e o registro cumulativo dos
+resultados em <code class="docutils literal notranslate"><span class="pre">experiments.csv</span></code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Aviso</p>
+<p>Todas as funções deste módulo são ferramentas de <strong>seleção de
+modelo</strong>. Passe a elas apenas o conjunto de desenvolvimento
+(<code class="docutils literal notranslate"><span class="pre">splits.X_dev</span></code> / <code class="docutils literal notranslate"><span class="pre">splits.y_dev</span></code>), nunca a tabela inteira: se as
+estrelas de teste participarem da escolha de atributos ou de
+hiperparâmetros, a métrica final no teste deixa de ser uma estimativa
+independente.</p>
+</div>
+<p class="rubric">Fluxo típico</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">splits</span> <span class="o">=</span> <span class="n">train_val_test_split</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<span class="n">dev</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">splits</span><span class="o">.</span><span class="n">X_dev</span><span class="o">.</span><span class="n">index</span><span class="p">]</span>
+<span class="n">resultados</span> <span class="o">=</span> <span class="n">run_experiments</span><span class="p">(</span><span class="n">dev</span><span class="p">,</span> <span class="p">{</span><span class="s2">"linhas"</span><span class="p">:</span> <span class="n">FISICO</span><span class="p">,</span> <span class="s2">"completo"</span><span class="p">:</span> <span class="n">TODOS</span><span class="p">},</span>
+                             <span class="n">scale</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">append_experiments</span><span class="p">(</span><span class="n">resultados</span><span class="p">,</span> <span class="s2">"experiments.csv"</span><span class="p">)</span>
+<span class="n">plot_experiment_comparison</span><span class="p">(</span><span class="n">resultados</span><span class="p">)</span>
+</pre></div>
+</div>
+<dl class="py data">
+<dt class="sig sig-object py" id="rf_oba_stars.experiments.EXPERIMENT_COLUMNS">
+<span class="sig-prename descclassname"><span class="pre">rf_oba_stars.experiments.</span></span><span class="sig-name descname"><span class="pre">EXPERIMENT_COLUMNS</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('id',</span> <span class="pre">'data_hora',</span> <span class="pre">'descricao',</span> <span class="pre">'tabela',</span> <span class="pre">'n_amostras',</span> <span class="pre">'n_atributos',</span> <span class="pre">'atributos',</span> <span class="pre">'n_estimators',</span> <span class="pre">'max_depth',</span> <span class="pre">'min_samples_leaf',</span> <span class="pre">'max_features',</span> <span class="pre">'class_weight',</span> <span class="pre">'cv_folds',</span> <span class="pre">'acuracia',</span> <span class="pre">'acuracia_dp',</span> <span class="pre">'f1_macro',</span> <span class="pre">'f1_macro_dp')</span></span><a class="headerlink" href="#rf_oba_stars.experiments.EXPERIMENT_COLUMNS" title="Link para esta definição">¶</a></dt>
+<dd><p>Colunas gravadas em <code class="docutils literal notranslate"><span class="pre">experiments.csv</span></code>, nesta ordem.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="rf_oba_stars.experiments.evaluate_configuration">
+<span class="sig-prename descclassname"><span class="pre">rf_oba_stars.experiments.</span></span><span class="sig-name descname"><span class="pre">evaluate_configuration</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rf_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scorings</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">('accuracy',</span> <span class="pre">'f1_macro')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_jobs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/rf_oba_stars/experiments.html#evaluate_configuration"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#rf_oba_stars.experiments.evaluate_configuration" title="Link para esta definição">¶</a></dt>
+<dd><p>Avalia uma configuração por validação cruzada, sem treinar em disco.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>X</strong> (<em>pandas.DataFrame</em>) – Matriz de atributos do experimento.</p></li>
+<li><p><strong>y</strong> (<em>pandas.Series</em>) – Vetor de classes espectrais.</p></li>
+<li><p><strong>rf_params</strong> (<em>dict</em><em> or </em><em>None</em>) – Hiperparâmetros do Random Forest. Se <code class="docutils literal notranslate"><span class="pre">None</span></code>, usa
+<a class="reference internal" href="config.html#rf_oba_stars.config.RANDOM_FOREST_PARAMS" title="rf_oba_stars.config.RANDOM_FOREST_PARAMS"><code class="xref py py-data docutils literal notranslate"><span class="pre">rf_oba_stars.config.RANDOM_FOREST_PARAMS</span></code></a>.</p></li>
+<li><p><strong>cv</strong> (<em>sklearn.model_selection.BaseCrossValidator</em><em> or </em><em>None</em>) – Esquema de validação cruzada. Se <code class="docutils literal notranslate"><span class="pre">None</span></code>, usa
+<a class="reference internal" href="splitting.html#rf_oba_stars.splitting.build_cv" title="rf_oba_stars.splitting.build_cv"><code class="xref py py-func docutils literal notranslate"><span class="pre">rf_oba_stars.splitting.build_cv()</span></code></a>.</p></li>
+<li><p><strong>scorings</strong> (<em>collections.abc.Sequence</em><em>[</em><em>str</em><em>]</em>) – Métricas do scikit-learn a calcular.</p></li>
+<li><p><strong>n_jobs</strong> (<em>int</em><em> or </em><em>None</em>) – Número de processos paralelos.</p></li>
+<li><p><strong>scale</strong> (<em>bool</em>) – Se <code class="docutils literal notranslate"><span class="pre">True</span></code>, acopla o <code class="docutils literal notranslate"><span class="pre">MinMaxScaler</span></code> ao modelo por
+meio de <a class="reference internal" href="model.html#rf_oba_stars.model.build_model" title="rf_oba_stars.model.build_model"><code class="xref py py-func docutils literal notranslate"><span class="pre">rf_oba_stars.model.build_model()</span></code></a>, de modo que ele
+seja reajustado dentro de cada dobra, só com as linhas de treino.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Retorna<span class="colon">:</span></dt>
+<dd class="field-even"><p>Dicionário com <code class="docutils literal notranslate"><span class="pre">'&lt;metrica&gt;'</span></code> e <code class="docutils literal notranslate"><span class="pre">'&lt;metrica&gt;_dp'</span></code> para
+cada métrica pedida.</p>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict[str, float]</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Nota</p>
+<p>As métricas são calculadas em uma única passagem de
+<code class="xref py py-func docutils literal notranslate"><span class="pre">sklearn.model_selection.cross_validate()</span></code>, e não com uma
+chamada por métrica: o modelo é ajustado uma vez por dobra em vez
+de uma vez por dobra e por métrica.</p>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="rf_oba_stars.experiments.run_experiments">
+<span class="sig-prename descclassname"><span class="pre">rf_oba_stars.experiments.</span></span><span class="sig-name descname"><span class="pre">run_experiments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feature_sets</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rf_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_column</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'spectral_type'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">table_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">id_prefix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'E'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_jobs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/rf_oba_stars/experiments.html#run_experiments"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#rf_oba_stars.experiments.run_experiments" title="Link para esta definição">¶</a></dt>
+<dd><p>Compara vários conjuntos de atributos sobre a mesma tabela.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>df</strong> (<em>pandas.DataFrame</em>) – Tabela de atributos.</p></li>
+<li><p><strong>feature_sets</strong> (<em>collections.abc.Mapping</em><em>[</em><em>str</em><em>, </em><em>collections.abc.Sequence</em><em>[</em><em>str</em><em>]</em><em>]</em>) – Mapa <code class="docutils literal notranslate"><span class="pre">descrição</span> <span class="pre">-&gt;</span> <span class="pre">lista</span> <span class="pre">de</span> <span class="pre">colunas</span></code>.</p></li>
+<li><p><strong>rf_params</strong> (<em>dict</em><em> or </em><em>None</em>) – Hiperparâmetros comuns a todos os experimentos.</p></li>
+<li><p><strong>target_column</strong> (<em>str</em>) – Nome da coluna alvo.</p></li>
+<li><p><strong>table_name</strong> (<em>str</em>) – Rótulo da tabela de origem, gravado no registro.</p></li>
+<li><p><strong>id_prefix</strong> (<em>str</em>) – Prefixo dos identificadores gerados.</p></li>
+<li><p><strong>start_id</strong> (<em>int</em>) – Número do primeiro experimento.</p></li>
+<li><p><strong>cv</strong> (<em>sklearn.model_selection.BaseCrossValidator</em><em> or </em><em>None</em>) – Esquema de validação cruzada.</p></li>
+<li><p><strong>n_jobs</strong> (<em>int</em><em> or </em><em>None</em>) – Número de processos paralelos.</p></li>
+<li><p><strong>scale</strong> (<em>bool</em>) – Se <code class="docutils literal notranslate"><span class="pre">True</span></code>, acopla o <code class="docutils literal notranslate"><span class="pre">MinMaxScaler</span></code> ao modelo por
+meio de <a class="reference internal" href="model.html#rf_oba_stars.model.build_model" title="rf_oba_stars.model.build_model"><code class="xref py py-func docutils literal notranslate"><span class="pre">rf_oba_stars.model.build_model()</span></code></a>, de modo que ele
+seja reajustado dentro de cada dobra, só com as linhas de treino.</p></li>
+<li><p><strong>verbose</strong> (<em>bool</em>) – Se <code class="docutils literal notranslate"><span class="pre">True</span></code>, imprime cada resultado assim que sai.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Retorna<span class="colon">:</span></dt>
+<dd class="field-even"><p>Tabela com uma linha por experimento, nas colunas de
+<a class="reference internal" href="#rf_oba_stars.experiments.EXPERIMENT_COLUMNS" title="rf_oba_stars.experiments.EXPERIMENT_COLUMNS"><code class="xref py py-data docutils literal notranslate"><span class="pre">EXPERIMENT_COLUMNS</span></code></a>.</p>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pandas.DataFrame</p>
+</dd>
+<dt class="field-even">Levanta<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>KeyError</strong> – Se algum conjunto citar colunas ausentes na tabela.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="rf_oba_stars.experiments.run_hyperparameter_sweep">
+<span class="sig-prename descclassname"><span class="pre">rf_oba_stars.experiments.</span></span><span class="sig-name descname"><span class="pre">run_hyperparameter_sweep</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">columns</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_column</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'spectral_type'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">base_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_jobs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/rf_oba_stars/experiments.html#run_hyperparameter_sweep"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#rf_oba_stars.experiments.run_hyperparameter_sweep" title="Link para esta definição">¶</a></dt>
+<dd><p>Varre um hiperparâmetro por vez, mantendo os demais fixos.</p>
+<p>Diferente de uma busca em grade completa: cada chave de <code class="docutils literal notranslate"><span class="pre">grid</span></code> é
+variada isoladamente sobre a configuração base, o que responde
+diretamente às perguntas “qual o efeito do número de árvores?” e
+“qual o efeito da profundidade?” sem o custo combinatório.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>df</strong> (<em>pandas.DataFrame</em>) – Tabela de atributos.</p></li>
+<li><p><strong>columns</strong> (<em>collections.abc.Sequence</em><em>[</em><em>str</em><em>]</em>) – Atributos usados em todos os ajustes.</p></li>
+<li><p><strong>grid</strong> (<em>collections.abc.Mapping</em><em>[</em><em>str</em><em>, </em><em>collections.abc.Iterable</em><em>]</em>) – Mapa <code class="docutils literal notranslate"><span class="pre">hiperparâmetro</span> <span class="pre">-&gt;</span> <span class="pre">valores</span> <span class="pre">a</span> <span class="pre">testar</span></code>.</p></li>
+<li><p><strong>target_column</strong> (<em>str</em>) – Nome da coluna alvo.</p></li>
+<li><p><strong>base_params</strong> (<em>dict</em><em> or </em><em>None</em>) – Configuração base. Se <code class="docutils literal notranslate"><span class="pre">None</span></code>, usa
+<a class="reference internal" href="config.html#rf_oba_stars.config.RANDOM_FOREST_PARAMS" title="rf_oba_stars.config.RANDOM_FOREST_PARAMS"><code class="xref py py-data docutils literal notranslate"><span class="pre">rf_oba_stars.config.RANDOM_FOREST_PARAMS</span></code></a>.</p></li>
+<li><p><strong>cv</strong> (<em>sklearn.model_selection.BaseCrossValidator</em><em> or </em><em>None</em>) – Esquema de validação cruzada.</p></li>
+<li><p><strong>n_jobs</strong> (<em>int</em><em> or </em><em>None</em>) – Número de processos paralelos.</p></li>
+<li><p><strong>scale</strong> (<em>bool</em>) – Se <code class="docutils literal notranslate"><span class="pre">True</span></code>, acopla o <code class="docutils literal notranslate"><span class="pre">MinMaxScaler</span></code> ao modelo por
+meio de <a class="reference internal" href="model.html#rf_oba_stars.model.build_model" title="rf_oba_stars.model.build_model"><code class="xref py py-func docutils literal notranslate"><span class="pre">rf_oba_stars.model.build_model()</span></code></a>, de modo que ele
+seja reajustado dentro de cada dobra, só com as linhas de treino.</p></li>
+<li><p><strong>verbose</strong> (<em>bool</em>) – Se <code class="docutils literal notranslate"><span class="pre">True</span></code>, imprime cada resultado.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Retorna<span class="colon">:</span></dt>
+<dd class="field-even"><p>Tabela com as colunas <code class="docutils literal notranslate"><span class="pre">hiperparametro</span></code>, <code class="docutils literal notranslate"><span class="pre">valor</span></code>,
+<code class="docutils literal notranslate"><span class="pre">acuracia</span></code>, <code class="docutils literal notranslate"><span class="pre">acuracia_dp</span></code>, <code class="docutils literal notranslate"><span class="pre">f1_macro</span></code> e <code class="docutils literal notranslate"><span class="pre">f1_macro_dp</span></code>.</p>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pandas.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="rf_oba_stars.experiments.append_experiments">
+<span class="sig-prename descclassname"><span class="pre">rf_oba_stars.experiments.</span></span><span class="sig-name descname"><span class="pre">append_experiments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">resultados</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'experiments.csv'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/rf_oba_stars/experiments.html#append_experiments"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#rf_oba_stars.experiments.append_experiments" title="Link para esta definição">¶</a></dt>
+<dd><p>Acrescenta os resultados ao registro cumulativo de experimentos.</p>
+<p>Se o arquivo já existir, as linhas são anexadas preservando o
+histórico — é o registro de laboratório do projeto, não um relatório
+que se sobrescreve.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>resultados</strong> (<em>pandas.DataFrame</em>) – Tabela devolvida por <a class="reference internal" href="#rf_oba_stars.experiments.run_experiments" title="rf_oba_stars.experiments.run_experiments"><code class="xref py py-func docutils literal notranslate"><span class="pre">run_experiments()</span></code></a>.</p></li>
+<li><p><strong>path</strong> (<em>str</em><em> or </em><em>pathlib.Path</em>) – Caminho do arquivo CSV cumulativo.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Retorna<span class="colon">:</span></dt>
+<dd class="field-even"><p>Caminho do arquivo gravado.</p>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pathlib.Path</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="rf_oba_stars.experiments.learning_curve_data">
+<span class="sig-prename descclassname"><span class="pre">rf_oba_stars.experiments.</span></span><span class="sig-name descname"><span class="pre">learning_curve_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">train_sizes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0.1,</span> <span class="pre">0.25,</span> <span class="pre">0.4,</span> <span class="pre">0.55,</span> <span class="pre">0.7,</span> <span class="pre">0.85,</span> <span class="pre">1.0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rf_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scoring</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'f1_macro'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_jobs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/rf_oba_stars/experiments.html#learning_curve_data"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#rf_oba_stars.experiments.learning_curve_data" title="Link para esta definição">¶</a></dt>
+<dd><p>Calcula a curva de aprendizado do modelo.</p>
+<p>Mostra como o desempenho em treino e em validação evolui conforme
+mais estrelas entram no ajuste. A distância entre as duas curvas
+indica sobreajuste; o achatamento da curva de validação indica que
+mais dados do mesmo tipo não trarão ganho.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>X</strong> (<em>pandas.DataFrame</em>) – Matriz de atributos.</p></li>
+<li><p><strong>y</strong> (<em>pandas.Series</em>) – Vetor de classes espectrais.</p></li>
+<li><p><strong>train_sizes</strong> (<em>collections.abc.Sequence</em><em>[</em><em>float</em><em>]</em>) – Frações do conjunto de treino a avaliar.</p></li>
+<li><p><strong>rf_params</strong> (<em>dict</em><em> or </em><em>None</em>) – Hiperparâmetros do modelo.</p></li>
+<li><p><strong>cv</strong> (<em>sklearn.model_selection.BaseCrossValidator</em><em> or </em><em>None</em>) – Esquema de validação cruzada.</p></li>
+<li><p><strong>scoring</strong> (<em>str</em>) – Métrica do scikit-learn a acompanhar.</p></li>
+<li><p><strong>n_jobs</strong> (<em>int</em><em> or </em><em>None</em>) – Número de processos paralelos.</p></li>
+<li><p><strong>scale</strong> (<em>bool</em>) – Se <code class="docutils literal notranslate"><span class="pre">True</span></code>, acopla o <code class="docutils literal notranslate"><span class="pre">MinMaxScaler</span></code> ao modelo por
+meio de <a class="reference internal" href="model.html#rf_oba_stars.model.build_model" title="rf_oba_stars.model.build_model"><code class="xref py py-func docutils literal notranslate"><span class="pre">rf_oba_stars.model.build_model()</span></code></a>, de modo que ele
+seja reajustado dentro de cada dobra, só com as linhas de treino.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Retorna<span class="colon">:</span></dt>
+<dd class="field-even"><p>Tabela com as colunas <code class="docutils literal notranslate"><span class="pre">n_amostras</span></code>, <code class="docutils literal notranslate"><span class="pre">treino_media</span></code>,
+<code class="docutils literal notranslate"><span class="pre">treino_dp</span></code>, <code class="docutils literal notranslate"><span class="pre">validacao_media</span></code> e <code class="docutils literal notranslate"><span class="pre">validacao_dp</span></code>.</p>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pandas.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="rf_oba_stars.experiments.plot_learning_curve">
+<span class="sig-prename descclassname"><span class="pre">rf_oba_stars.experiments.</span></span><span class="sig-name descname"><span class="pre">plot_learning_curve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">curva</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scoring</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'f1_macro'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">save_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/rf_oba_stars/experiments.html#plot_learning_curve"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#rf_oba_stars.experiments.plot_learning_curve" title="Link para esta definição">¶</a></dt>
+<dd><p>Plota a curva de aprendizado com as faixas de desvio padrão.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>curva</strong> (<em>pandas.DataFrame</em>) – Tabela devolvida por <a class="reference internal" href="#rf_oba_stars.experiments.learning_curve_data" title="rf_oba_stars.experiments.learning_curve_data"><code class="xref py py-func docutils literal notranslate"><span class="pre">learning_curve_data()</span></code></a>.</p></li>
+<li><p><strong>scoring</strong> (<em>str</em>) – Nome da métrica, usado no rótulo do eixo.</p></li>
+<li><p><strong>save_path</strong> (<em>str</em><em> or </em><em>pathlib.Path</em><em> or </em><em>None</em>) – Caminho opcional para gravar a figura.</p></li>
+<li><p><strong>show</strong> (<em>bool</em>) – Se <code class="docutils literal notranslate"><span class="pre">True</span></code>, exibe a figura.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Retorna<span class="colon">:</span></dt>
+<dd class="field-even"><p>Eixo do matplotlib com o gráfico.</p>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>matplotlib.axes.Axes</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="rf_oba_stars.experiments.plot_experiment_comparison">
+<span class="sig-prename descclassname"><span class="pre">rf_oba_stars.experiments.</span></span><span class="sig-name descname"><span class="pre">plot_experiment_comparison</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">resultados</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metric</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'f1_macro'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label_column</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'descricao'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">save_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/rf_oba_stars/experiments.html#plot_experiment_comparison"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#rf_oba_stars.experiments.plot_experiment_comparison" title="Link para esta definição">¶</a></dt>
+<dd><p>Compara os experimentos em um gráfico de barras com barras de erro.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>resultados</strong> (<em>pandas.DataFrame</em>) – Tabela devolvida por <a class="reference internal" href="#rf_oba_stars.experiments.run_experiments" title="rf_oba_stars.experiments.run_experiments"><code class="xref py py-func docutils literal notranslate"><span class="pre">run_experiments()</span></code></a> ou
+lida de <code class="docutils literal notranslate"><span class="pre">experiments.csv</span></code>.</p></li>
+<li><p><strong>metric</strong> (<em>str</em>) – Coluna da métrica a comparar. A coluna de desvio
+correspondente deve chamar-se <code class="docutils literal notranslate"><span class="pre">'&lt;metric&gt;_dp'</span></code>.</p></li>
+<li><p><strong>label_column</strong> (<em>str</em>) – Coluna usada como rótulo de cada barra.</p></li>
+<li><p><strong>save_path</strong> (<em>str</em><em> or </em><em>pathlib.Path</em><em> or </em><em>None</em>) – Caminho opcional para gravar a figura.</p></li>
+<li><p><strong>show</strong> (<em>bool</em>) – Se <code class="docutils literal notranslate"><span class="pre">True</span></code>, exibe a figura.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Retorna<span class="colon">:</span></dt>
+<dd class="field-even"><p>Eixo do matplotlib com o gráfico.</p>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>matplotlib.axes.Axes</p>
+</dd>
+<dt class="field-even">Levanta<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>KeyError</strong> – Se a métrica pedida não estiver na tabela.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="rf_oba_stars.experiments.error_analysis">
+<span class="sig-prename descclassname"><span class="pre">rf_oba_stars.experiments.</span></span><span class="sig-name descname"><span class="pre">error_analysis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">y_true</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_pred</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">probabilities</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source_ids</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/rf_oba_stars/experiments.html#error_analysis"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#rf_oba_stars.experiments.error_analysis" title="Link para esta definição">¶</a></dt>
+<dd><p>Lista os erros de classificação, ordenados por confiança.</p>
+<p>Os erros cometidos com alta confiança são os mais informativos:
+costumam apontar rótulos duvidosos no catálogo de referência ou
+estrelas fisicamente atípicas, não apenas ruído de fronteira.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>y_true</strong> (<em>pandas.Series</em>) – Classes espectrais verdadeiras.</p></li>
+<li><p><strong>y_pred</strong> (<em>collections.abc.Sequence</em><em>[</em><em>str</em><em>]</em>) – Classes previstas pelo modelo.</p></li>
+<li><p><strong>probabilities</strong> (<em>pandas.DataFrame</em><em> or </em><em>None</em>) – Tabela de probabilidades devolvida por
+<a class="reference internal" href="model.html#rf_oba_stars.model.predict_proba" title="rf_oba_stars.model.predict_proba"><code class="xref py py-func docutils literal notranslate"><span class="pre">rf_oba_stars.model.predict_proba()</span></code></a>. Se informada, a
+confiança de cada erro entra no resultado.</p></li>
+<li><p><strong>source_ids</strong> (<em>collections.abc.Sequence</em><em>[</em><em>int</em><em>] or </em><em>None</em>) – Identificadores Gaia das estrelas, para permitir
+a inspeção individual dos casos.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Retorna<span class="colon">:</span></dt>
+<dd class="field-even"><p>Tabela com <code class="docutils literal notranslate"><span class="pre">verdadeira</span></code>, <code class="docutils literal notranslate"><span class="pre">prevista</span></code>, opcionalmente
+<code class="docutils literal notranslate"><span class="pre">source_id</span></code> e <code class="docutils literal notranslate"><span class="pre">confianca</span></code>, ordenada da maior para a menor
+confiança.</p>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pandas.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="rf_oba_stars.experiments.confusion_pairs">
+<span class="sig-prename descclassname"><span class="pre">rf_oba_stars.experiments.</span></span><span class="sig-name descname"><span class="pre">confusion_pairs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">y_true</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_pred</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">class_order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">('O',</span> <span class="pre">'B',</span> <span class="pre">'A')</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/rf_oba_stars/experiments.html#confusion_pairs"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#rf_oba_stars.experiments.confusion_pairs" title="Link para esta definição">¶</a></dt>
+<dd><p>Tabula os pares de confusão mais frequentes entre classes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>y_true</strong> (<em>pandas.Series</em>) – Classes espectrais verdadeiras.</p></li>
+<li><p><strong>y_pred</strong> (<em>collections.abc.Sequence</em><em>[</em><em>str</em><em>]</em>) – Classes previstas pelo modelo.</p></li>
+<li><p><strong>class_order</strong> (<em>collections.abc.Sequence</em><em>[</em><em>str</em><em>]</em>) – Ordem canônica das classes.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Retorna<span class="colon">:</span></dt>
+<dd class="field-even"><p>Tabela com <code class="docutils literal notranslate"><span class="pre">verdadeira</span></code>, <code class="docutils literal notranslate"><span class="pre">prevista</span></code>, <code class="docutils literal notranslate"><span class="pre">n</span></code> e
+<code class="docutils literal notranslate"><span class="pre">pct_da_classe</span></code>, ordenada por <code class="docutils literal notranslate"><span class="pre">n</span></code> decrescente e sem os
+acertos.</p>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pandas.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          
+          <a class="prev-page" href="pipeline.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">rf_oba_stars.pipeline</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, Beatriz Helena e Silva Pinto
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">rf_oba_stars.experiments</a><ul>
+<li><a class="reference internal" href="#rf_oba_stars.experiments.EXPERIMENT_COLUMNS"><code class="docutils literal notranslate"><span class="pre">EXPERIMENT_COLUMNS</span></code></a></li>
+<li><a class="reference internal" href="#rf_oba_stars.experiments.evaluate_configuration"><code class="docutils literal notranslate"><span class="pre">evaluate_configuration()</span></code></a></li>
+<li><a class="reference internal" href="#rf_oba_stars.experiments.run_experiments"><code class="docutils literal notranslate"><span class="pre">run_experiments()</span></code></a></li>
+<li><a class="reference internal" href="#rf_oba_stars.experiments.run_hyperparameter_sweep"><code class="docutils literal notranslate"><span class="pre">run_hyperparameter_sweep()</span></code></a></li>
+<li><a class="reference internal" href="#rf_oba_stars.experiments.append_experiments"><code class="docutils literal notranslate"><span class="pre">append_experiments()</span></code></a></li>
+<li><a class="reference internal" href="#rf_oba_stars.experiments.learning_curve_data"><code class="docutils literal notranslate"><span class="pre">learning_curve_data()</span></code></a></li>
+<li><a class="reference internal" href="#rf_oba_stars.experiments.plot_learning_curve"><code class="docutils literal notranslate"><span class="pre">plot_learning_curve()</span></code></a></li>
+<li><a class="reference internal" href="#rf_oba_stars.experiments.plot_experiment_comparison"><code class="docutils literal notranslate"><span class="pre">plot_experiment_comparison()</span></code></a></li>
+<li><a class="reference internal" href="#rf_oba_stars.experiments.error_analysis"><code class="docutils literal notranslate"><span class="pre">error_analysis()</span></code></a></li>
+<li><a class="reference internal" href="#rf_oba_stars.experiments.confusion_pairs"><code class="docutils literal notranslate"><span class="pre">confusion_pairs()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=ed8c9599"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../_static/translations.js?v=71a39b36"></script>
+    </body>
+</html>

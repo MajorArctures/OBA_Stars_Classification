@@ -1,0 +1,1110 @@
+<!doctype html>
+<html class="no-js" lang="pt-BR" data-content_root="../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><link rel="index" title="Índice" href="../../genindex.html"><link rel="search" title="Buscar" href="../../search.html">
+        <link rel="prefetch" href="../../_static/logo.svg" as="image">
+        <link rel="prefetch" href="../../_static/logo.svg" as="image">
+
+    <link rel="shortcut icon" href="../../_static/logo.svg"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>rf_oba_stars.eda - rf_oba_stars v0.7.0</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=c309799c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=9269acca" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #0d1117;
+  --color-code-foreground: #e6edf3;
+  --font-stack: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-stack--monospace: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+  --color-brand-primary: #373256;
+  --color-brand-content: #373256;
+  --color-brand-visited: #373256;
+  --color-foreground-primary: #0D1826;
+  --color-foreground-secondary: #373256;
+  --color-background-primary: #FFFFFF;
+  --color-background-secondary: #FCF1F1;
+  --color-background-hover: #F9DFDF;
+  --color-background-border: #EBD3D0;
+  --color-sidebar-background: #FCF1F1;
+  --color-sidebar-background-border: #EBD3D0;
+  --color-sidebar-brand-text: #373256;
+  --color-sidebar-caption-text: #8A6A60;
+  --color-sidebar-link-text--top-level: #373256;
+  --color-sidebar-item-background--current: #F9DFDF;
+  --color-sidebar-item-background--hover: #F9DFDF;
+  --color-highlighted-background: #ABDFED;
+  --color-inline-code-background: #F9DFDF;
+  --color-api-name: #373256;
+  --color-api-pre-name: #4895D9;
+  --color-api-background: #EEF7FB;
+  --color-api-background-hover: #ABDFED;
+  --color-admonition-title--note: #4895D9;
+  --color-admonition-title-background--note: #E3F3F9;
+  --color-admonition-title--warning: #C98A1E;
+  --color-admonition-title-background--warning: #FDF0D8;
+  --color-admonition-title--tip: #A87866;
+  --color-admonition-title-background--tip: #F6EAE5;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #0d1117;
+  --color-code-foreground: #e6edf3;
+  --color-brand-primary: #F5BA53;
+  --color-brand-content: #ABDFED;
+  --color-brand-visited: #D4AA9B;
+  --color-foreground-primary: #F3ECEE;
+  --color-foreground-secondary: #D4AA9B;
+  --color-background-primary: #0D1826;
+  --color-background-secondary: #112240;
+  --color-background-hover: #373256;
+  --color-background-border: #26355A;
+  --color-sidebar-background: #112240;
+  --color-sidebar-background-border: #26355A;
+  --color-sidebar-brand-text: #F9DFDF;
+  --color-sidebar-caption-text: #D4AA9B;
+  --color-sidebar-link-text--top-level: #F9DFDF;
+  --color-sidebar-item-background--current: #373256;
+  --color-sidebar-item-background--hover: #373256;
+  --color-highlighted-background: #373256;
+  --color-inline-code-background: #1B2D52;
+  --color-api-name: #F5BA53;
+  --color-api-pre-name: #ABDFED;
+  --color-api-background: #112240;
+  --color-api-background-hover: #373256;
+  --color-admonition-title--note: #4895D9;
+  --color-admonition-title-background--note: #15305A;
+  --color-admonition-title--warning: #F5BA53;
+  --color-admonition-title-background--warning: #3A2E1A;
+  --color-admonition-title--tip: #D4AA9B;
+  --color-admonition-title-background--tip: #33283A;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #0d1117;
+  --color-code-foreground: #e6edf3;
+  --color-brand-primary: #F5BA53;
+  --color-brand-content: #ABDFED;
+  --color-brand-visited: #D4AA9B;
+  --color-foreground-primary: #F3ECEE;
+  --color-foreground-secondary: #D4AA9B;
+  --color-background-primary: #0D1826;
+  --color-background-secondary: #112240;
+  --color-background-hover: #373256;
+  --color-background-border: #26355A;
+  --color-sidebar-background: #112240;
+  --color-sidebar-background-border: #26355A;
+  --color-sidebar-brand-text: #F9DFDF;
+  --color-sidebar-caption-text: #D4AA9B;
+  --color-sidebar-link-text--top-level: #F9DFDF;
+  --color-sidebar-item-background--current: #373256;
+  --color-sidebar-item-background--hover: #373256;
+  --color-highlighted-background: #373256;
+  --color-inline-code-background: #1B2D52;
+  --color-api-name: #F5BA53;
+  --color-api-pre-name: #ABDFED;
+  --color-api-background: #112240;
+  --color-api-background-hover: #373256;
+  --color-admonition-title--note: #4895D9;
+  --color-admonition-title-background--note: #15305A;
+  --color-admonition-title--warning: #F5BA53;
+  --color-admonition-title-background--warning: #3A2E1A;
+  --color-admonition-title--tip: #D4AA9B;
+  --color-admonition-title-background--tip: #33283A;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../index.html"><div class="brand">rf_oba_stars <span class='versao'>v0.7.0</span></div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon no-toc" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../../_static/logo.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../../_static/logo.svg" alt="Dark Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">rf_oba_stars <span class='versao'>v0.7.0</span></span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Buscar" name="q" aria-label="Buscar">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Guia</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../guia/instalacao.html">Instalação</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guia/uso.html">Uso rápido</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guia/metodologia.html">Metodologia</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Referência da API</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../api/index.html">Referência da API</a><input aria-label="Toggle navigation of Referência da API" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../api/config.html">rf_oba_stars.config</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/spectra.html">rf_oba_stars.spectra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/correction.html">rf_oba_stars.correction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/features.html">rf_oba_stars.features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/preprocessing.html">rf_oba_stars.preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/eda.html">rf_oba_stars.eda</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/feature_pipeline.html">rf_oba_stars.feature_pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/data.html">rf_oba_stars.data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/splitting.html">rf_oba_stars.splitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/model.html">rf_oba_stars.model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/evaluation.html">rf_oba_stars.evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/pipeline.html">rf_oba_stars.pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/experiments.html">rf_oba_stars.experiments</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon no-toc" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <h1>Código-fonte para rf_oba_stars.eda</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Análise exploratória: estatísticas, testes e visualizações.</span>
+
+<span class="sd">Reúne as etapas descritivas do projeto — estatísticas por atributo,</span>
+<span class="sd">verificação de normalidade, correlações, desbalanceamento das classes e</span>
+<span class="sd">os gráficos de espectros e de distribuições.</span>
+
+<span class="sd">Todas as funções de gráfico devolvem os eixos do matplotlib, permitindo</span>
+<span class="sd">ajustes posteriores pelo chamador, e aceitam ``save_path`` para gravar a</span>
+<span class="sd">figura.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">Union</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">config</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.spectra</span><span class="w"> </span><span class="kn">import</span> <span class="n">SpectraSet</span>
+
+<span class="n">PathLike</span> <span class="o">=</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Path</span><span class="p">]</span>
+
+<span class="c1">#: Cores associadas a cada classe espectral nos gráficos.</span>
+<span class="n">CLASS_COLORS</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"O"</span><span class="p">:</span> <span class="s2">"royalblue"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">:</span> <span class="s2">"seagreen"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">:</span> <span class="s2">"darkorange"</span><span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_finish</span><span class="p">(</span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span><span class="p">,</span> <span class="n">save_path</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">PathLike</span><span class="p">],</span> <span class="n">show</span><span class="p">:</span> <span class="nb">bool</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Finaliza uma figura: ajusta o layout, salva e exibe.</span>
+
+<span class="sd">    :param fig: Figura do matplotlib.</span>
+<span class="sd">    :type fig: matplotlib.figure.Figure</span>
+<span class="sd">    :param ax: Eixo ou conjunto de eixos a devolver.</span>
+<span class="sd">    :type ax: matplotlib.axes.Axes</span>
+<span class="sd">    :param save_path: Caminho para gravar a figura, ou ``None``.</span>
+<span class="sd">    :type save_path: str or pathlib.Path or None</span>
+<span class="sd">    :param show: Se ``True``, exibe a figura.</span>
+<span class="sd">    :type show: bool</span>
+<span class="sd">    :returns: O mesmo objeto recebido em ``ax``.</span>
+<span class="sd">    :rtype: matplotlib.axes.Axes</span>
+<span class="sd">    """</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+    <span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">save_path</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">save_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">save_path</span><span class="p">)</span>
+        <span class="n">save_path</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">save_path</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">fig</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">ax</span>
+
+
+<span class="c1"># ---------------------------------------------------------------------------</span>
+<span class="c1"># Estatísticas</span>
+<span class="c1"># ---------------------------------------------------------------------------</span>
+
+
+<div class="viewcode-block" id="descriptive_statistics">
+<a class="viewcode-back" href="../../api/eda.html#rf_oba_stars.eda.descriptive_statistics">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">descriptive_statistics</span><span class="p">(</span>
+    <span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">columns</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Calcula estatísticas descritivas das colunas numéricas.</span>
+
+<span class="sd">    Além das medidas usuais, inclui assimetria e curtose, úteis para</span>
+<span class="sd">    julgar o afastamento da normalidade antes de aplicar testes.</span>
+
+<span class="sd">    :param df: Tabela de atributos.</span>
+<span class="sd">    :type df: pandas.DataFrame</span>
+<span class="sd">    :param columns: Colunas a resumir. Se ``None``, usa todas as</span>
+<span class="sd">        numéricas exceto identificadores.</span>
+<span class="sd">    :type columns: collections.abc.Sequence[str] or None</span>
+<span class="sd">    :returns: Tabela com uma linha por estatística e uma coluna por</span>
+<span class="sd">        atributo.</span>
+<span class="sd">    :rtype: pandas.DataFrame</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">columns</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">columns</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">coluna</span>
+            <span class="k">for</span> <span class="n">coluna</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">select_dtypes</span><span class="p">(</span><span class="n">include</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">number</span><span class="p">)</span><span class="o">.</span><span class="n">columns</span>
+            <span class="k">if</span> <span class="n">coluna</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">config</span><span class="o">.</span><span class="n">ID_COLUMNS</span>
+        <span class="p">]</span>
+
+    <span class="k">return</span> <span class="n">df</span><span class="p">[</span><span class="nb">list</span><span class="p">(</span><span class="n">columns</span><span class="p">)]</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span>
+        <span class="p">[</span><span class="s2">"count"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">,</span> <span class="s2">"median"</span><span class="p">,</span> <span class="s2">"std"</span><span class="p">,</span> <span class="s2">"min"</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">,</span> <span class="s2">"skew"</span><span class="p">,</span> <span class="s2">"kurt"</span><span class="p">]</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="class_balance">
+<a class="viewcode-back" href="../../api/eda.html#rf_oba_stars.eda.class_balance">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">class_balance</span><span class="p">(</span>
+    <span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">target_column</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">TARGET_COLUMN</span><span class="p">,</span>
+    <span class="n">class_order</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">CLASS_ORDER</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Quantifica o desbalanceamento entre as classes espectrais.</span>
+
+<span class="sd">    :param df: Tabela contendo a coluna alvo.</span>
+<span class="sd">    :type df: pandas.DataFrame</span>
+<span class="sd">    :param target_column: Nome da coluna de classe.</span>
+<span class="sd">    :type target_column: str</span>
+<span class="sd">    :param class_order: Ordem em que as classes aparecem no resultado.</span>
+<span class="sd">    :type class_order: collections.abc.Sequence[str]</span>
+<span class="sd">    :returns: Tabela com as colunas ``n``, ``percentual`` e</span>
+<span class="sd">        ``razao_para_maior`` (fração em relação à classe majoritária).</span>
+<span class="sd">    :rtype: pandas.DataFrame</span>
+<span class="sd">    """</span>
+    <span class="n">contagem</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">target_column</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">class_order</span><span class="p">),</span> <span class="n">fill_value</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+    <span class="n">tabela</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"n"</span><span class="p">:</span> <span class="n">contagem</span><span class="p">})</span>
+    <span class="n">tabela</span><span class="p">[</span><span class="s2">"percentual"</span><span class="p">]</span> <span class="o">=</span> <span class="mf">100.0</span> <span class="o">*</span> <span class="n">tabela</span><span class="p">[</span><span class="s2">"n"</span><span class="p">]</span> <span class="o">/</span> <span class="n">tabela</span><span class="p">[</span><span class="s2">"n"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+    <span class="n">tabela</span><span class="p">[</span><span class="s2">"razao_para_maior"</span><span class="p">]</span> <span class="o">=</span> <span class="n">tabela</span><span class="p">[</span><span class="s2">"n"</span><span class="p">]</span> <span class="o">/</span> <span class="n">tabela</span><span class="p">[</span><span class="s2">"n"</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+    <span class="n">tabela</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">target_column</span>
+    <span class="k">return</span> <span class="n">tabela</span></div>
+
+
+
+<div class="viewcode-block" id="normality_tests">
+<a class="viewcode-back" href="../../api/eda.html#rf_oba_stars.eda.normality_tests">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">normality_tests</span><span class="p">(</span>
+    <span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">columns</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">alpha</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.05</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Aplica os testes de D'Agostino-Pearson e Anderson-Darling.</span>
+
+<span class="sd">    :param df: Tabela de atributos.</span>
+<span class="sd">    :type df: pandas.DataFrame</span>
+<span class="sd">    :param columns: Colunas a testar.</span>
+<span class="sd">    :type columns: collections.abc.Sequence[str]</span>
+<span class="sd">    :param alpha: Nível de significância usado na conclusão do teste de</span>
+<span class="sd">        D'Agostino-Pearson.</span>
+<span class="sd">    :type alpha: float</span>
+<span class="sd">    :returns: Tabela com uma linha por atributo e as colunas</span>
+<span class="sd">        ``dagostino_stat``, ``dagostino_p``, ``normal_dagostino``,</span>
+<span class="sd">        ``anderson_stat`` e ``anderson_critico_5pct``.</span>
+<span class="sd">    :rtype: pandas.DataFrame</span>
+
+<span class="sd">    .. note::</span>
+<span class="sd">       Com milhares de amostras, testes de normalidade rejeitam a</span>
+<span class="sd">       hipótese nula diante de desvios minúsculos e sem importância</span>
+<span class="sd">       prática. Interprete o resultado junto com os histogramas e os</span>
+<span class="sd">       gráficos Q-Q, não isoladamente.</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">anderson</span><span class="p">,</span> <span class="n">normaltest</span>
+
+    <span class="n">linhas</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">coluna</span> <span class="ow">in</span> <span class="n">columns</span><span class="p">:</span>
+        <span class="n">valores</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">coluna</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+        <span class="n">estatistica</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="n">normaltest</span><span class="p">(</span><span class="n">valores</span><span class="p">)</span>
+        <span class="n">resultado_ad</span> <span class="o">=</span> <span class="n">anderson</span><span class="p">(</span><span class="n">valores</span><span class="p">,</span> <span class="n">dist</span><span class="o">=</span><span class="s2">"norm"</span><span class="p">)</span>
+        <span class="n">i_5pct</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">resultado_ad</span><span class="o">.</span><span class="n">significance_level</span> <span class="o">-</span> <span class="mf">5.0</span><span class="p">)))</span>
+
+        <span class="n">linhas</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">"atributo"</span><span class="p">:</span> <span class="n">coluna</span><span class="p">,</span>
+                <span class="s2">"dagostino_stat"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">estatistica</span><span class="p">),</span>
+                <span class="s2">"dagostino_p"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">p</span><span class="p">),</span>
+                <span class="s2">"normal_dagostino"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">p</span> <span class="o">&gt;</span> <span class="n">alpha</span><span class="p">),</span>
+                <span class="s2">"anderson_stat"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">resultado_ad</span><span class="o">.</span><span class="n">statistic</span><span class="p">),</span>
+                <span class="s2">"anderson_critico_5pct"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">resultado_ad</span><span class="o">.</span><span class="n">critical_values</span><span class="p">[</span><span class="n">i_5pct</span><span class="p">]),</span>
+            <span class="p">}</span>
+        <span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">linhas</span><span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"atributo"</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="correlation_matrix">
+<a class="viewcode-back" href="../../api/eda.html#rf_oba_stars.eda.correlation_matrix">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">correlation_matrix</span><span class="p">(</span>
+    <span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">columns</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"pearson"</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Calcula a matriz de correlação entre os atributos.</span>
+
+<span class="sd">    :param df: Tabela de atributos.</span>
+<span class="sd">    :type df: pandas.DataFrame</span>
+<span class="sd">    :param columns: Colunas a correlacionar. Se ``None``, usa todas as</span>
+<span class="sd">        numéricas exceto identificadores.</span>
+<span class="sd">    :type columns: collections.abc.Sequence[str] or None</span>
+<span class="sd">    :param method: ``'pearson'`` (linear), ``'spearman'`` (monotônica)</span>
+<span class="sd">        ou ``'kendall'``.</span>
+<span class="sd">    :type method: str</span>
+<span class="sd">    :returns: Matriz de correlação quadrada.</span>
+<span class="sd">    :rtype: pandas.DataFrame</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">columns</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">columns</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">coluna</span>
+            <span class="k">for</span> <span class="n">coluna</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">select_dtypes</span><span class="p">(</span><span class="n">include</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">number</span><span class="p">)</span><span class="o">.</span><span class="n">columns</span>
+            <span class="k">if</span> <span class="n">coluna</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">config</span><span class="o">.</span><span class="n">ID_COLUMNS</span>
+        <span class="p">]</span>
+
+    <span class="k">return</span> <span class="n">df</span><span class="p">[</span><span class="nb">list</span><span class="p">(</span><span class="n">columns</span><span class="p">)]</span><span class="o">.</span><span class="n">corr</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># ---------------------------------------------------------------------------</span>
+<span class="c1"># Gráficos</span>
+<span class="c1"># ---------------------------------------------------------------------------</span>
+
+
+<div class="viewcode-block" id="plot_spectrum">
+<a class="viewcode-back" href="../../api/eda.html#rf_oba_stars.eda.plot_spectrum">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_spectrum</span><span class="p">(</span>
+    <span class="n">spectra</span><span class="p">:</span> <span class="n">SpectraSet</span><span class="p">,</span>
+    <span class="n">index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="n">show_error</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">lines</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">save_path</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">PathLike</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">show</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Plota o espectro de uma estrela, opcionalmente com as linhas marcadas.</span>
+
+<span class="sd">    :param spectra: Conjunto de espectros.</span>
+<span class="sd">    :type spectra: SpectraSet</span>
+<span class="sd">    :param index: Posição da estrela dentro do conjunto.</span>
+<span class="sd">    :type index: int</span>
+<span class="sd">    :param show_error: Se ``True``, sombreia a faixa de incerteza.</span>
+<span class="sd">    :type show_error: bool</span>
+<span class="sd">    :param lines: Nomes de linhas do catálogo a marcar com linhas</span>
+<span class="sd">        verticais. Se ``None``, nenhuma é marcada.</span>
+<span class="sd">    :type lines: collections.abc.Iterable[str] or None</span>
+<span class="sd">    :param save_path: Caminho opcional para gravar a figura.</span>
+<span class="sd">    :type save_path: str or pathlib.Path or None</span>
+<span class="sd">    :param show: Se ``True``, exibe a figura.</span>
+<span class="sd">    :type show: bool</span>
+<span class="sd">    :returns: Eixo do matplotlib com o gráfico.</span>
+<span class="sd">    :rtype: matplotlib.axes.Axes</span>
+<span class="sd">    :raises IndexError: Se ``index`` estiver fora do conjunto.</span>
+<span class="sd">    """</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">index</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">spectra</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">IndexError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"index=</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2"> fora do intervalo [0, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">spectra</span><span class="p">)</span><span class="si">}</span><span class="s2">)."</span><span class="p">)</span>
+
+    <span class="n">flux</span> <span class="o">=</span> <span class="n">spectra</span><span class="o">.</span><span class="n">flux</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
+    <span class="n">erro</span> <span class="o">=</span> <span class="n">spectra</span><span class="o">.</span><span class="n">flux_error</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
+    <span class="n">meta</span> <span class="o">=</span> <span class="n">spectra</span><span class="o">.</span><span class="n">meta</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
+
+    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">spectra</span><span class="o">.</span><span class="n">wavelength</span><span class="p">,</span> <span class="n">flux</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Fluxo"</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">show_error</span><span class="p">:</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">fill_between</span><span class="p">(</span>
+            <span class="n">spectra</span><span class="o">.</span><span class="n">wavelength</span><span class="p">,</span>
+            <span class="n">flux</span> <span class="o">-</span> <span class="n">erro</span><span class="p">,</span>
+            <span class="n">flux</span> <span class="o">+</span> <span class="n">erro</span><span class="p">,</span>
+            <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
+            <span class="n">color</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">,</span>
+            <span class="n">label</span><span class="o">=</span><span class="s2">"Incerteza"</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">lines</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">nome</span> <span class="ow">in</span> <span class="n">lines</span><span class="p">:</span>
+            <span class="n">lam</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">LINE_CATALOG_NM</span><span class="p">[</span><span class="n">nome</span><span class="p">]</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">lam</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"crimson"</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.7</span><span class="p">)</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span>
+                <span class="n">lam</span><span class="p">,</span> <span class="n">ax</span><span class="o">.</span><span class="n">get_ylim</span><span class="p">()[</span><span class="mi">1</span><span class="p">],</span> <span class="n">nome</span><span class="p">,</span> <span class="n">rotation</span><span class="o">=</span><span class="mi">90</span><span class="p">,</span>
+                <span class="n">va</span><span class="o">=</span><span class="s2">"top"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"right"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"crimson"</span><span class="p">,</span>
+            <span class="p">)</span>
+
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Comprimento de onda (nm)"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"Fluxo (W m⁻² nm⁻¹)"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"Gaia DR3 </span><span class="si">{</span><span class="n">meta</span><span class="p">[</span><span class="s1">'source_id'</span><span class="p">]</span><span class="si">}</span><span class="s2"> — classe </span><span class="si">{</span><span class="n">meta</span><span class="p">[</span><span class="n">config</span><span class="o">.</span><span class="n">TARGET_COLUMN</span><span class="p">]</span><span class="si">}</span><span class="s2">, "</span>
+        <span class="sa">f</span><span class="s2">"G = </span><span class="si">{</span><span class="n">meta</span><span class="p">[</span><span class="s1">'magnitude'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span>
+    <span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">_finish</span><span class="p">(</span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span><span class="p">,</span> <span class="n">save_path</span><span class="p">,</span> <span class="n">show</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="plot_mean_spectra_by_class">
+<a class="viewcode-back" href="../../api/eda.html#rf_oba_stars.eda.plot_mean_spectra_by_class">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_mean_spectra_by_class</span><span class="p">(</span>
+    <span class="n">spectra</span><span class="p">:</span> <span class="n">SpectraSet</span><span class="p">,</span>
+    <span class="n">flux</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">normalize_each</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">lines</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">xlim</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">save_path</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">PathLike</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">show</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Compara os espectros médios de cada classe espectral.</span>
+
+<span class="sd">    :param spectra: Conjunto de espectros com os metadados de classe.</span>
+<span class="sd">    :type spectra: SpectraSet</span>
+<span class="sd">    :param flux: Matriz de fluxos a promediar. Se ``None``, usa</span>
+<span class="sd">        ``spectra.flux``. Passe aqui os fluxos normalizados pelo</span>
+<span class="sd">        contínuo para comparar as linhas em vez do contínuo.</span>
+<span class="sd">    :type flux: numpy.ndarray or None</span>
+<span class="sd">    :param normalize_each: Se ``True``, divide cada espectro pela sua</span>
+<span class="sd">        própria mediana antes de promediar, o que remove diferenças de</span>
+<span class="sd">        brilho entre estrelas.</span>
+<span class="sd">    :type normalize_each: bool</span>
+<span class="sd">    :param lines: Linhas do catálogo a marcar.</span>
+<span class="sd">    :type lines: collections.abc.Iterable[str] or None</span>
+<span class="sd">    :param xlim: Faixa de comprimento de onda a exibir, em nanômetros.</span>
+<span class="sd">    :type xlim: tuple[float, float] or None</span>
+<span class="sd">    :param save_path: Caminho opcional para gravar a figura.</span>
+<span class="sd">    :type save_path: str or pathlib.Path or None</span>
+<span class="sd">    :param show: Se ``True``, exibe a figura.</span>
+<span class="sd">    :type show: bool</span>
+<span class="sd">    :returns: Eixo do matplotlib com o gráfico.</span>
+<span class="sd">    :rtype: matplotlib.axes.Axes</span>
+<span class="sd">    """</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+    <span class="n">flux</span> <span class="o">=</span> <span class="n">spectra</span><span class="o">.</span><span class="n">flux</span> <span class="k">if</span> <span class="n">flux</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">flux</span>
+    <span class="n">classes</span> <span class="o">=</span> <span class="n">spectra</span><span class="o">.</span><span class="n">meta</span><span class="p">[</span><span class="n">config</span><span class="o">.</span><span class="n">TARGET_COLUMN</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+
+    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">5.5</span><span class="p">))</span>
+
+    <span class="k">for</span> <span class="n">classe</span> <span class="ow">in</span> <span class="n">config</span><span class="o">.</span><span class="n">CLASS_ORDER</span><span class="p">:</span>
+        <span class="n">mask</span> <span class="o">=</span> <span class="n">classes</span> <span class="o">==</span> <span class="n">classe</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">mask</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+            <span class="k">continue</span>
+
+        <span class="n">bloco</span> <span class="o">=</span> <span class="n">flux</span><span class="p">[</span><span class="n">mask</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">normalize_each</span><span class="p">:</span>
+            <span class="n">mediana</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">bloco</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">bloco</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">divide</span><span class="p">(</span>
+                <span class="n">bloco</span><span class="p">,</span> <span class="n">mediana</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">full_like</span><span class="p">(</span><span class="n">bloco</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">),</span> <span class="n">where</span><span class="o">=</span><span class="n">mediana</span> <span class="o">!=</span> <span class="mi">0</span>
+            <span class="p">)</span>
+
+        <span class="n">media</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nanmean</span><span class="p">(</span><span class="n">bloco</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+            <span class="n">spectra</span><span class="o">.</span><span class="n">wavelength</span><span class="p">,</span>
+            <span class="n">media</span><span class="p">,</span>
+            <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">classe</span><span class="si">}</span><span class="s2"> (n = </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">mask</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span>
+            <span class="n">color</span><span class="o">=</span><span class="n">CLASS_COLORS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">classe</span><span class="p">),</span>
+            <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">lines</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">nome</span> <span class="ow">in</span> <span class="n">lines</span><span class="p">:</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span>
+                <span class="n">config</span><span class="o">.</span><span class="n">LINE_CATALOG_NM</span><span class="p">[</span><span class="n">nome</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.6</span>
+            <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">xlim</span><span class="p">:</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">*</span><span class="n">xlim</span><span class="p">)</span>
+
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Comprimento de onda (nm)"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"Fluxo normalizado"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Espectro médio por classe espectral"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">"Classe"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">_finish</span><span class="p">(</span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span><span class="p">,</span> <span class="n">save_path</span><span class="p">,</span> <span class="n">show</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="plot_feature_distributions">
+<a class="viewcode-back" href="../../api/eda.html#rf_oba_stars.eda.plot_feature_distributions">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_feature_distributions</span><span class="p">(</span>
+    <span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">columns</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">target_column</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">TARGET_COLUMN</span><span class="p">,</span>
+    <span class="n">bins</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">50</span><span class="p">,</span>
+    <span class="n">ncols</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span>
+    <span class="n">save_path</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">PathLike</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">show</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Plota o histograma de cada atributo, separado por classe.</span>
+
+<span class="sd">    :param df: Tabela de atributos.</span>
+<span class="sd">    :type df: pandas.DataFrame</span>
+<span class="sd">    :param columns: Atributos a plotar, um painel por atributo.</span>
+<span class="sd">    :type columns: collections.abc.Sequence[str]</span>
+<span class="sd">    :param target_column: Coluna de classe usada para separar as</span>
+<span class="sd">        distribuições. Se ``None``, plota a distribuição global.</span>
+<span class="sd">    :type target_column: str or None</span>
+<span class="sd">    :param bins: Número de intervalos de cada histograma.</span>
+<span class="sd">    :type bins: int</span>
+<span class="sd">    :param ncols: Número de colunas na grade de painéis.</span>
+<span class="sd">    :type ncols: int</span>
+<span class="sd">    :param save_path: Caminho opcional para gravar a figura.</span>
+<span class="sd">    :type save_path: str or pathlib.Path or None</span>
+<span class="sd">    :param show: Se ``True``, exibe a figura.</span>
+<span class="sd">    :type show: bool</span>
+<span class="sd">    :returns: Vetor de eixos do matplotlib.</span>
+<span class="sd">    :rtype: numpy.ndarray</span>
+<span class="sd">    """</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+    <span class="n">colunas</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">columns</span><span class="p">)</span>
+    <span class="n">nrows</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">colunas</span><span class="p">)</span> <span class="o">/</span> <span class="n">ncols</span><span class="p">))</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">nrows</span><span class="p">,</span> <span class="n">ncols</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">4.2</span> <span class="o">*</span> <span class="n">ncols</span><span class="p">,</span> <span class="mf">3.2</span> <span class="o">*</span> <span class="n">nrows</span><span class="p">))</span>
+    <span class="n">axes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">atleast_1d</span><span class="p">(</span><span class="n">axes</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+
+    <span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">coluna</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="n">colunas</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">target_column</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">classe</span> <span class="ow">in</span> <span class="n">config</span><span class="o">.</span><span class="n">CLASS_ORDER</span><span class="p">:</span>
+                <span class="n">valores</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="n">target_column</span><span class="p">]</span> <span class="o">==</span> <span class="n">classe</span><span class="p">,</span> <span class="n">coluna</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">valores</span><span class="p">):</span>
+                    <span class="n">ax</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span>
+                        <span class="n">valores</span><span class="p">,</span>
+                        <span class="n">bins</span><span class="o">=</span><span class="n">bins</span><span class="p">,</span>
+                        <span class="n">alpha</span><span class="o">=</span><span class="mf">0.55</span><span class="p">,</span>
+                        <span class="n">label</span><span class="o">=</span><span class="n">classe</span><span class="p">,</span>
+                        <span class="n">color</span><span class="o">=</span><span class="n">CLASS_COLORS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">classe</span><span class="p">),</span>
+                        <span class="n">density</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                    <span class="p">)</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">coluna</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">(),</span> <span class="n">bins</span><span class="o">=</span><span class="n">bins</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"steelblue"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="n">coluna</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"Densidade"</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.25</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="n">axes</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">colunas</span><span class="p">):]:</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">_finish</span><span class="p">(</span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span><span class="p">,</span> <span class="n">save_path</span><span class="p">,</span> <span class="n">show</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="plot_qq">
+<a class="viewcode-back" href="../../api/eda.html#rf_oba_stars.eda.plot_qq">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_qq</span><span class="p">(</span>
+    <span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">columns</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">save_path</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">PathLike</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">show</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Plota gráficos Q-Q contra a distribuição normal.</span>
+
+<span class="sd">    :param df: Tabela de atributos.</span>
+<span class="sd">    :type df: pandas.DataFrame</span>
+<span class="sd">    :param columns: Atributos a avaliar, um painel por atributo.</span>
+<span class="sd">    :type columns: collections.abc.Sequence[str]</span>
+<span class="sd">    :param save_path: Caminho opcional para gravar a figura.</span>
+<span class="sd">    :type save_path: str or pathlib.Path or None</span>
+<span class="sd">    :param show: Se ``True``, exibe a figura.</span>
+<span class="sd">    :type show: bool</span>
+<span class="sd">    :returns: Vetor de eixos do matplotlib.</span>
+<span class="sd">    :rtype: numpy.ndarray</span>
+<span class="sd">    """</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">probplot</span>
+
+    <span class="n">colunas</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">columns</span><span class="p">)</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">colunas</span><span class="p">),</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">4.2</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">colunas</span><span class="p">),</span> <span class="mi">4</span><span class="p">))</span>
+    <span class="n">axes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">atleast_1d</span><span class="p">(</span><span class="n">axes</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+
+    <span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">coluna</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="n">colunas</span><span class="p">):</span>
+        <span class="n">probplot</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">coluna</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">(),</span> <span class="n">dist</span><span class="o">=</span><span class="s2">"norm"</span><span class="p">,</span> <span class="n">plot</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Q-Q — </span><span class="si">{</span><span class="n">coluna</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.25</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">_finish</span><span class="p">(</span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span><span class="p">,</span> <span class="n">save_path</span><span class="p">,</span> <span class="n">show</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="plot_feature_scatter">
+<a class="viewcode-back" href="../../api/eda.html#rf_oba_stars.eda.plot_feature_scatter">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_feature_scatter</span><span class="p">(</span>
+    <span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">x</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">y</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">target_column</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">TARGET_COLUMN</span><span class="p">,</span>
+    <span class="n">alpha</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span>
+    <span class="n">size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">10.0</span><span class="p">,</span>
+    <span class="n">save_path</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">PathLike</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">show</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Dispersão de dois atributos, colorida por classe espectral.</span>
+
+<span class="sd">    :param df: Tabela de atributos.</span>
+<span class="sd">    :type df: pandas.DataFrame</span>
+<span class="sd">    :param x: Nome do atributo no eixo horizontal.</span>
+<span class="sd">    :type x: str</span>
+<span class="sd">    :param y: Nome do atributo no eixo vertical.</span>
+<span class="sd">    :type y: str</span>
+<span class="sd">    :param target_column: Coluna de classe usada para colorir os pontos.</span>
+<span class="sd">    :type target_column: str</span>
+<span class="sd">    :param alpha: Transparência dos pontos.</span>
+<span class="sd">    :type alpha: float</span>
+<span class="sd">    :param size: Tamanho dos pontos.</span>
+<span class="sd">    :type size: float</span>
+<span class="sd">    :param save_path: Caminho opcional para gravar a figura.</span>
+<span class="sd">    :type save_path: str or pathlib.Path or None</span>
+<span class="sd">    :param show: Se ``True``, exibe a figura.</span>
+<span class="sd">    :type show: bool</span>
+<span class="sd">    :returns: Eixo do matplotlib com o gráfico.</span>
+<span class="sd">    :rtype: matplotlib.axes.Axes</span>
+<span class="sd">    """</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">5.5</span><span class="p">))</span>
+
+    <span class="k">for</span> <span class="n">classe</span> <span class="ow">in</span> <span class="n">config</span><span class="o">.</span><span class="n">CLASS_ORDER</span><span class="p">:</span>
+        <span class="n">subconjunto</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="n">target_column</span><span class="p">]</span> <span class="o">==</span> <span class="n">classe</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">subconjunto</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span>
+            <span class="n">subconjunto</span><span class="p">[</span><span class="n">x</span><span class="p">],</span>
+            <span class="n">subconjunto</span><span class="p">[</span><span class="n">y</span><span class="p">],</span>
+            <span class="n">s</span><span class="o">=</span><span class="n">size</span><span class="p">,</span>
+            <span class="n">alpha</span><span class="o">=</span><span class="n">alpha</span><span class="p">,</span>
+            <span class="n">label</span><span class="o">=</span><span class="n">classe</span><span class="p">,</span>
+            <span class="n">color</span><span class="o">=</span><span class="n">CLASS_COLORS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">classe</span><span class="p">),</span>
+            <span class="n">edgecolors</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s2"> vs. </span><span class="si">{</span><span class="n">y</span><span class="si">}</span><span class="s2"> por classe espectral"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">"Classe"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">_finish</span><span class="p">(</span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span><span class="p">,</span> <span class="n">save_path</span><span class="p">,</span> <span class="n">show</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="plot_class_balance">
+<a class="viewcode-back" href="../../api/eda.html#rf_oba_stars.eda.plot_class_balance">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_class_balance</span><span class="p">(</span>
+    <span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">target_column</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">TARGET_COLUMN</span><span class="p">,</span>
+    <span class="n">save_path</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">PathLike</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">show</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Plota a contagem de estrelas por classe espectral.</span>
+
+<span class="sd">    :param df: Tabela contendo a coluna alvo.</span>
+<span class="sd">    :type df: pandas.DataFrame</span>
+<span class="sd">    :param target_column: Nome da coluna de classe.</span>
+<span class="sd">    :type target_column: str</span>
+<span class="sd">    :param save_path: Caminho opcional para gravar a figura.</span>
+<span class="sd">    :type save_path: str or pathlib.Path or None</span>
+<span class="sd">    :param show: Se ``True``, exibe a figura.</span>
+<span class="sd">    :type show: bool</span>
+<span class="sd">    :returns: Eixo do matplotlib com o gráfico.</span>
+<span class="sd">    :rtype: matplotlib.axes.Axes</span>
+<span class="sd">    """</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+    <span class="n">tabela</span> <span class="o">=</span> <span class="n">class_balance</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">target_column</span><span class="p">)</span>
+
+    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+    <span class="n">barras</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span>
+        <span class="n">tabela</span><span class="o">.</span><span class="n">index</span><span class="p">,</span>
+        <span class="n">tabela</span><span class="p">[</span><span class="s2">"n"</span><span class="p">],</span>
+        <span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="n">CLASS_COLORS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="s2">"gray"</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">tabela</span><span class="o">.</span><span class="n">index</span><span class="p">],</span>
+    <span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">barra</span><span class="p">,</span> <span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">linha</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">barras</span><span class="p">,</span> <span class="n">tabela</span><span class="o">.</span><span class="n">iterrows</span><span class="p">()):</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span>
+            <span class="n">barra</span><span class="o">.</span><span class="n">get_x</span><span class="p">()</span> <span class="o">+</span> <span class="n">barra</span><span class="o">.</span><span class="n">get_width</span><span class="p">()</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span>
+            <span class="n">barra</span><span class="o">.</span><span class="n">get_height</span><span class="p">(),</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">linha</span><span class="p">[</span><span class="s1">'n'</span><span class="p">])</span><span class="si">}</span><span class="se">\n</span><span class="si">{</span><span class="n">linha</span><span class="p">[</span><span class="s1">'percentual'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%"</span><span class="p">,</span>
+            <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span>
+            <span class="n">va</span><span class="o">=</span><span class="s2">"bottom"</span><span class="p">,</span>
+            <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Classe espectral"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"Número de estrelas"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Distribuição das classes"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">margins</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="mf">0.15</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="s2">"y"</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">_finish</span><span class="p">(</span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span><span class="p">,</span> <span class="n">save_path</span><span class="p">,</span> <span class="n">show</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="plot_snr_distribution">
+<a class="viewcode-back" href="../../api/eda.html#rf_oba_stars.eda.plot_snr_distribution">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_snr_distribution</span><span class="p">(</span>
+    <span class="n">snr_mean</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">threshold</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">SNR_THRESHOLD</span><span class="p">,</span>
+    <span class="n">bins</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">40</span><span class="p">,</span>
+    <span class="n">save_path</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">PathLike</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">show</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Plota a distribuição da razão sinal-ruído média dos espectros.</span>
+
+<span class="sd">    :param snr_mean: Vetor de SNR médio, um valor por estrela.</span>
+<span class="sd">    :type snr_mean: numpy.ndarray</span>
+<span class="sd">    :param threshold: Limiar de corte a marcar com uma linha vertical.</span>
+<span class="sd">        Use ``None`` para omitir.</span>
+<span class="sd">    :type threshold: float or None</span>
+<span class="sd">    :param bins: Número de intervalos do histograma.</span>
+<span class="sd">    :type bins: int</span>
+<span class="sd">    :param save_path: Caminho opcional para gravar a figura.</span>
+<span class="sd">    :type save_path: str or pathlib.Path or None</span>
+<span class="sd">    :param show: Se ``True``, exibe a figura.</span>
+<span class="sd">    :type show: bool</span>
+<span class="sd">    :returns: Eixo do matplotlib com o gráfico.</span>
+<span class="sd">    :rtype: matplotlib.axes.Axes</span>
+<span class="sd">    """</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">snr_mean</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="n">bins</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"steelblue"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.85</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"black"</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">threshold</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">aprovadas</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">snr_mean</span> <span class="o">&gt;=</span> <span class="n">threshold</span><span class="p">))</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">threshold</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"crimson"</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span>
+            <span class="n">threshold</span><span class="p">,</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">get_ylim</span><span class="p">()[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="mf">0.95</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">" corte = </span><span class="si">{</span><span class="n">threshold</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="se">\n</span><span class="s2"> </span><span class="si">{</span><span class="n">aprovadas</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">snr_mean</span><span class="p">)</span><span class="si">}</span><span class="s2"> aprovadas"</span><span class="p">,</span>
+            <span class="n">color</span><span class="o">=</span><span class="s2">"crimson"</span><span class="p">,</span>
+            <span class="n">va</span><span class="o">=</span><span class="s2">"top"</span><span class="p">,</span>
+            <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"SNR médio"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"Número de estrelas"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Distribuição da razão sinal-ruído"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.25</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">_finish</span><span class="p">(</span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span><span class="p">,</span> <span class="n">save_path</span><span class="p">,</span> <span class="n">show</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="plot_correlation_heatmap">
+<a class="viewcode-back" href="../../api/eda.html#rf_oba_stars.eda.plot_correlation_heatmap">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_correlation_heatmap</span><span class="p">(</span>
+    <span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">columns</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"spearman"</span><span class="p">,</span>
+    <span class="n">save_path</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">PathLike</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">show</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Plota a matriz de correlação como mapa de calor anotado.</span>
+
+<span class="sd">    :param df: Tabela de atributos.</span>
+<span class="sd">    :type df: pandas.DataFrame</span>
+<span class="sd">    :param columns: Colunas a incluir. Se ``None``, usa todas as</span>
+<span class="sd">        numéricas exceto identificadores.</span>
+<span class="sd">    :type columns: collections.abc.Sequence[str] or None</span>
+<span class="sd">    :param method: Método de correlação repassado a</span>
+<span class="sd">        :func:`correlation_matrix`.</span>
+<span class="sd">    :type method: str</span>
+<span class="sd">    :param save_path: Caminho opcional para gravar a figura.</span>
+<span class="sd">    :type save_path: str or pathlib.Path or None</span>
+<span class="sd">    :param show: Se ``True``, exibe a figura.</span>
+<span class="sd">    :type show: bool</span>
+<span class="sd">    :returns: Eixo do matplotlib com o gráfico.</span>
+<span class="sd">    :rtype: matplotlib.axes.Axes</span>
+<span class="sd">    """</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+    <span class="n">matriz</span> <span class="o">=</span> <span class="n">correlation_matrix</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">columns</span><span class="p">,</span> <span class="n">method</span><span class="p">)</span>
+
+    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">matriz</span><span class="p">)</span> <span class="o">+</span> <span class="mi">2</span><span class="p">,</span> <span class="mf">0.9</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">matriz</span><span class="p">)</span> <span class="o">+</span> <span class="mf">1.5</span><span class="p">))</span>
+    <span class="n">imagem</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">matriz</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"RdBu_r"</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">matriz</span><span class="p">)))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xticklabels</span><span class="p">(</span><span class="n">matriz</span><span class="o">.</span><span class="n">columns</span><span class="p">,</span> <span class="n">rotation</span><span class="o">=</span><span class="mi">45</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"right"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">matriz</span><span class="p">)))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_yticklabels</span><span class="p">(</span><span class="n">matriz</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">matriz</span><span class="p">)):</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">matriz</span><span class="p">)):</span>
+            <span class="n">valor</span> <span class="o">=</span> <span class="n">matriz</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span>
+                <span class="n">j</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">valor</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span>
+                <span class="n">color</span><span class="o">=</span><span class="s2">"white"</span> <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">valor</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">0.6</span> <span class="k">else</span> <span class="s2">"black"</span><span class="p">,</span>
+            <span class="p">)</span>
+
+    <span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">imagem</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"correlação (</span><span class="si">{</span><span class="n">method</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Matriz de correlação — </span><span class="si">{</span><span class="n">method</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">_finish</span><span class="p">(</span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span><span class="p">,</span> <span class="n">save_path</span><span class="p">,</span> <span class="n">show</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="plot_feature_importances">
+<a class="viewcode-back" href="../../api/eda.html#rf_oba_stars.eda.plot_feature_importances">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_feature_importances</span><span class="p">(</span>
+    <span class="n">importances</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">,</span>
+    <span class="n">top_n</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">save_path</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">PathLike</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">show</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Plota a importância dos atributos como barras horizontais.</span>
+
+<span class="sd">    :param importances: Série devolvida por</span>
+<span class="sd">        :func:`rf_oba_stars.model.feature_importances`.</span>
+<span class="sd">    :type importances: pandas.Series</span>
+<span class="sd">    :param top_n: Número de atributos a exibir. Se ``None``, exibe todos.</span>
+<span class="sd">    :type top_n: int or None</span>
+<span class="sd">    :param save_path: Caminho opcional para gravar a figura.</span>
+<span class="sd">    :type save_path: str or pathlib.Path or None</span>
+<span class="sd">    :param show: Se ``True``, exibe a figura.</span>
+<span class="sd">    :type show: bool</span>
+<span class="sd">    :returns: Eixo do matplotlib com o gráfico.</span>
+<span class="sd">    :rtype: matplotlib.axes.Axes</span>
+<span class="sd">    """</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+    <span class="n">dados</span> <span class="o">=</span> <span class="n">importances</span> <span class="k">if</span> <span class="n">top_n</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">importances</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="n">top_n</span><span class="p">)</span>
+    <span class="n">dados</span> <span class="o">=</span> <span class="n">dados</span><span class="o">.</span><span class="n">iloc</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+
+    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">0.45</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">dados</span><span class="p">)</span> <span class="o">+</span> <span class="mf">1.8</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">barh</span><span class="p">(</span><span class="n">dados</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">dados</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span> <span class="n">color</span><span class="o">=</span><span class="s2">"steelblue"</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">valor</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">dados</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()):</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">valor</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="sa">f</span><span class="s2">" </span><span class="si">{</span><span class="n">valor</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Importância (redução média de impureza)"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Importância dos atributos"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">margins</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mf">0.15</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="s2">"x"</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">_finish</span><span class="p">(</span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span><span class="p">,</span> <span class="n">save_path</span><span class="p">,</span> <span class="n">show</span><span class="p">)</span></div>
+
+</pre></div>
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          
+          
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, Beatriz Helena e Silva Pinto
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer no-toc">
+      
+      
+      
+    </aside>
+  </div>
+</div><script src="../../_static/documentation_options.js?v=ed8c9599"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../../_static/translations.js?v=71a39b36"></script>
+    </body>
+</html>

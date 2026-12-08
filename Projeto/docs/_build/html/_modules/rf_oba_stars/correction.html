@@ -1,0 +1,754 @@
+<!doctype html>
+<html class="no-js" lang="pt-BR" data-content_root="../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><link rel="index" title="Índice" href="../../genindex.html"><link rel="search" title="Buscar" href="../../search.html">
+        <link rel="prefetch" href="../../_static/logo.svg" as="image">
+        <link rel="prefetch" href="../../_static/logo.svg" as="image">
+
+    <link rel="shortcut icon" href="../../_static/logo.svg"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>rf_oba_stars.correction - rf_oba_stars v0.7.0</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=c309799c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=9269acca" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #0d1117;
+  --color-code-foreground: #e6edf3;
+  --font-stack: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-stack--monospace: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+  --color-brand-primary: #373256;
+  --color-brand-content: #373256;
+  --color-brand-visited: #373256;
+  --color-foreground-primary: #0D1826;
+  --color-foreground-secondary: #373256;
+  --color-background-primary: #FFFFFF;
+  --color-background-secondary: #FCF1F1;
+  --color-background-hover: #F9DFDF;
+  --color-background-border: #EBD3D0;
+  --color-sidebar-background: #FCF1F1;
+  --color-sidebar-background-border: #EBD3D0;
+  --color-sidebar-brand-text: #373256;
+  --color-sidebar-caption-text: #8A6A60;
+  --color-sidebar-link-text--top-level: #373256;
+  --color-sidebar-item-background--current: #F9DFDF;
+  --color-sidebar-item-background--hover: #F9DFDF;
+  --color-highlighted-background: #ABDFED;
+  --color-inline-code-background: #F9DFDF;
+  --color-api-name: #373256;
+  --color-api-pre-name: #4895D9;
+  --color-api-background: #EEF7FB;
+  --color-api-background-hover: #ABDFED;
+  --color-admonition-title--note: #4895D9;
+  --color-admonition-title-background--note: #E3F3F9;
+  --color-admonition-title--warning: #C98A1E;
+  --color-admonition-title-background--warning: #FDF0D8;
+  --color-admonition-title--tip: #A87866;
+  --color-admonition-title-background--tip: #F6EAE5;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #0d1117;
+  --color-code-foreground: #e6edf3;
+  --color-brand-primary: #F5BA53;
+  --color-brand-content: #ABDFED;
+  --color-brand-visited: #D4AA9B;
+  --color-foreground-primary: #F3ECEE;
+  --color-foreground-secondary: #D4AA9B;
+  --color-background-primary: #0D1826;
+  --color-background-secondary: #112240;
+  --color-background-hover: #373256;
+  --color-background-border: #26355A;
+  --color-sidebar-background: #112240;
+  --color-sidebar-background-border: #26355A;
+  --color-sidebar-brand-text: #F9DFDF;
+  --color-sidebar-caption-text: #D4AA9B;
+  --color-sidebar-link-text--top-level: #F9DFDF;
+  --color-sidebar-item-background--current: #373256;
+  --color-sidebar-item-background--hover: #373256;
+  --color-highlighted-background: #373256;
+  --color-inline-code-background: #1B2D52;
+  --color-api-name: #F5BA53;
+  --color-api-pre-name: #ABDFED;
+  --color-api-background: #112240;
+  --color-api-background-hover: #373256;
+  --color-admonition-title--note: #4895D9;
+  --color-admonition-title-background--note: #15305A;
+  --color-admonition-title--warning: #F5BA53;
+  --color-admonition-title-background--warning: #3A2E1A;
+  --color-admonition-title--tip: #D4AA9B;
+  --color-admonition-title-background--tip: #33283A;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #0d1117;
+  --color-code-foreground: #e6edf3;
+  --color-brand-primary: #F5BA53;
+  --color-brand-content: #ABDFED;
+  --color-brand-visited: #D4AA9B;
+  --color-foreground-primary: #F3ECEE;
+  --color-foreground-secondary: #D4AA9B;
+  --color-background-primary: #0D1826;
+  --color-background-secondary: #112240;
+  --color-background-hover: #373256;
+  --color-background-border: #26355A;
+  --color-sidebar-background: #112240;
+  --color-sidebar-background-border: #26355A;
+  --color-sidebar-brand-text: #F9DFDF;
+  --color-sidebar-caption-text: #D4AA9B;
+  --color-sidebar-link-text--top-level: #F9DFDF;
+  --color-sidebar-item-background--current: #373256;
+  --color-sidebar-item-background--hover: #373256;
+  --color-highlighted-background: #373256;
+  --color-inline-code-background: #1B2D52;
+  --color-api-name: #F5BA53;
+  --color-api-pre-name: #ABDFED;
+  --color-api-background: #112240;
+  --color-api-background-hover: #373256;
+  --color-admonition-title--note: #4895D9;
+  --color-admonition-title-background--note: #15305A;
+  --color-admonition-title--warning: #F5BA53;
+  --color-admonition-title-background--warning: #3A2E1A;
+  --color-admonition-title--tip: #D4AA9B;
+  --color-admonition-title-background--tip: #33283A;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../index.html"><div class="brand">rf_oba_stars <span class='versao'>v0.7.0</span></div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon no-toc" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../../_static/logo.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../../_static/logo.svg" alt="Dark Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">rf_oba_stars <span class='versao'>v0.7.0</span></span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Buscar" name="q" aria-label="Buscar">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Guia</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../guia/instalacao.html">Instalação</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guia/uso.html">Uso rápido</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guia/metodologia.html">Metodologia</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Referência da API</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../api/index.html">Referência da API</a><input aria-label="Toggle navigation of Referência da API" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../api/config.html">rf_oba_stars.config</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/spectra.html">rf_oba_stars.spectra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/correction.html">rf_oba_stars.correction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/features.html">rf_oba_stars.features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/preprocessing.html">rf_oba_stars.preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/eda.html">rf_oba_stars.eda</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/feature_pipeline.html">rf_oba_stars.feature_pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/data.html">rf_oba_stars.data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/splitting.html">rf_oba_stars.splitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/model.html">rf_oba_stars.model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/evaluation.html">rf_oba_stars.evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/pipeline.html">rf_oba_stars.pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/experiments.html">rf_oba_stars.experiments</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon no-toc" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <h1>Código-fonte para rf_oba_stars.correction</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Correção sistemática dos espectros XP e extração de C2 e C3.</span>
+
+<span class="sd">Envelopa o pacote ``GaiaDR3XPspectracorrectionV1`` de Huang et al.</span>
+<span class="sd">(2024), que corrige os erros sistemáticos dos espectros XP do Gaia DR3 —</span>
+<span class="sd">mais severos no ultravioleta próximo, entre 336 e 400 nm.</span>
+
+<span class="sd">.. rubric:: O que são C2 e C3</span>
+
+<span class="sd">São inclinações do espectro normalizado, calculadas pelo próprio pacote</span>
+<span class="sd">de correção a partir do espectro **original**:</span>
+
+<span class="sd">* ``C2`` — diferença de fluxo normalizado entre as faixas de 390–434 nm</span>
+<span class="sd">  e 434–478 nm, dividida pela separação em micrômetros;</span>
+<span class="sd">* ``C3`` — o mesmo entre 478–540 nm e 540–602 nm.</span>
+
+<span class="sd">Ambas são, portanto, medidas de inclinação do contínuo no azul e no</span>
+<span class="sd">verde, fisicamente ligadas à temperatura efetiva — o que justifica seu</span>
+<span class="sd">uso como atributos na classificação O/B/A.</span>
+
+<span class="sd">.. rubric:: Confiabilidade</span>
+
+<span class="sd">O pacote devolve um vetor ``caution`` com três itens, referentes às</span>
+<span class="sd">correções dos termos C2, C3 e G. Valores ``0`` e ``1`` indicam correção</span>
+<span class="sd">dentro da faixa aceitável; ``2`` indica extrapolação não confiável. As</span>
+<span class="sd">correções são calibradas para :math:`-0.5 &lt; BP-RP &lt; 2`,</span>
+<span class="sd">:math:`3 &lt; G &lt; 17{,}5` e :math:`E(B-V) &lt; 0{,}8` — faixa que muitas</span>
+<span class="sd">estrelas O avermelhadas ultrapassam, tornando a verificação de</span>
+<span class="sd">``caution`` especialmente relevante neste projeto.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">Union</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">config</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.spectra</span><span class="w"> </span><span class="kn">import</span> <span class="n">SpectraSet</span>
+
+<span class="n">PathLike</span> <span class="o">=</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Path</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_first_index</span><span class="p">(</span><span class="n">indices</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Devolve o primeiro elemento de um vetor de índices como inteiro.</span>
+
+<span class="sd">    Substitui as chamadas ``int(np.where(...)[0])`` do pacote original,</span>
+<span class="sd">    que dependiam de uma conversão implícita removida no NumPy 2.</span>
+
+<span class="sd">    :param indices: Vetor de índices, tipicamente vindo de</span>
+<span class="sd">        :func:`numpy.where`.</span>
+<span class="sd">    :type indices: numpy.ndarray</span>
+<span class="sd">    :returns: Primeiro índice do vetor.</span>
+<span class="sd">    :rtype: int</span>
+<span class="sd">    :raises IndexError: Se o vetor estiver vazio.</span>
+<span class="sd">    """</span>
+    <span class="n">achatado</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">indices</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">achatado</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">IndexError</span><span class="p">(</span><span class="s2">"Nenhum índice encontrado na tabela de correção."</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">achatado</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+
+
+<div class="viewcode-block" id="load_correction_module">
+<a class="viewcode-back" href="../../api/correction.html#rf_oba_stars.correction.load_correction_module">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">load_correction_module</span><span class="p">(</span>
+    <span class="n">package_dir</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">PathLike</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">numpy2_compat</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Importa o módulo ``Gaia_Correction_V1``, opcionalmente de um diretório.</span>
+
+<span class="sd">    O pacote publicado por Huang et al. (2024) foi escrito para NumPy 1</span>
+<span class="sd">    e usa ``int(np.where(...)[0])`` em quinze pontos. No NumPy 2 essa</span>
+<span class="sd">    conversão implícita foi removida e levanta ``TypeError: only</span>
+<span class="sd">    0-dimensional arrays can be converted to Python scalars``. Com</span>
+<span class="sd">    ``numpy2_compat=True``, o módulo é carregado a partir do código-fonte</span>
+<span class="sd">    com essas chamadas reescritas em memória — os arquivos originais não</span>
+<span class="sd">    são alterados.</span>
+
+<span class="sd">    :param package_dir: Diretório que contém a pasta</span>
+<span class="sd">        ``GaiaDR3XPspectracorrectionV1``. Se ``None``, o pacote precisa</span>
+<span class="sd">        estar no ``PYTHONPATH``.</span>
+<span class="sd">    :type package_dir: str or pathlib.Path or None</span>
+<span class="sd">    :param numpy2_compat: Se ``True`` e a versão instalada do NumPy for</span>
+<span class="sd">        2 ou superior, aplica a correção de compatibilidade descrita</span>
+<span class="sd">        acima.</span>
+<span class="sd">    :type numpy2_compat: bool</span>
+<span class="sd">    :returns: O módulo de correção, pronto para uso.</span>
+<span class="sd">    :rtype: types.ModuleType</span>
+<span class="sd">    :raises ImportError: Se o pacote não puder ser importado ou</span>
+<span class="sd">        localizado, com instruções na mensagem.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">package_dir</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">raiz</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">package_dir</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">())</span>
+        <span class="k">if</span> <span class="n">raiz</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="p">:</span>
+            <span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">raiz</span><span class="p">)</span>
+
+    <span class="n">precisa_patch</span> <span class="o">=</span> <span class="n">numpy2_compat</span> <span class="ow">and</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">__version__</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"."</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span> <span class="o">&gt;=</span> <span class="mi">2</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">precisa_patch</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">GaiaDR3XPspectracorrectionV1</span><span class="w"> </span><span class="kn">import</span> <span class="n">Gaia_Correction_V1</span>
+        <span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">erro</span><span class="p">:</span>  <span class="c1"># pragma: no cover - depende do ambiente</span>
+            <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span>
+                <span class="s2">"Pacote 'GaiaDR3XPspectracorrectionV1' não encontrado. "</span>
+                <span class="s2">"Baixe-o em https://github.com/HiromonGON/GaiaXPcorrection e "</span>
+                <span class="s2">"informe o diretório em 'package_dir'."</span>
+            <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">erro</span>
+        <span class="k">return</span> <span class="n">Gaia_Correction_V1</span>
+
+    <span class="k">return</span> <span class="n">_load_patched_module</span><span class="p">(</span><span class="n">package_dir</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_load_patched_module</span><span class="p">(</span><span class="n">package_dir</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">PathLike</span><span class="p">]):</span>
+<span class="w">    </span><span class="sd">"""Carrega ``Gaia_Correction_V1`` com o remendo de compatibilidade.</span>
+
+<span class="sd">    :param package_dir: Diretório que contém a pasta do pacote, ou</span>
+<span class="sd">        ``None`` para procurá-lo no ``sys.path``.</span>
+<span class="sd">    :type package_dir: str or pathlib.Path or None</span>
+<span class="sd">    :returns: Módulo de correção carregado a partir do código corrigido.</span>
+<span class="sd">    :rtype: types.ModuleType</span>
+<span class="sd">    :raises ImportError: Se o arquivo ``Gaia_Correction_V1.py`` não for</span>
+<span class="sd">        localizado.</span>
+<span class="sd">    """</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">importlib.util</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">types</span>
+
+    <span class="n">candidatos</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="n">package_dir</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">candidatos</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">package_dir</span><span class="p">))</span>
+    <span class="n">candidatos</span> <span class="o">+=</span> <span class="p">[</span><span class="n">Path</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">path</span> <span class="k">if</span> <span class="n">p</span><span class="p">]</span>
+
+    <span class="n">caminho</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="n">base</span> <span class="ow">in</span> <span class="n">candidatos</span><span class="p">:</span>
+        <span class="n">tentativa</span> <span class="o">=</span> <span class="n">base</span> <span class="o">/</span> <span class="s2">"GaiaDR3XPspectracorrectionV1"</span> <span class="o">/</span> <span class="s2">"Gaia_Correction_V1.py"</span>
+        <span class="k">if</span> <span class="n">tentativa</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+            <span class="n">caminho</span> <span class="o">=</span> <span class="n">tentativa</span>
+            <span class="k">break</span>
+
+    <span class="k">if</span> <span class="n">caminho</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span>
+            <span class="s2">"Arquivo 'Gaia_Correction_V1.py' não encontrado. Baixe o pacote em "</span>
+            <span class="s2">"https://github.com/HiromonGON/GaiaXPcorrection e informe o "</span>
+            <span class="s2">"diretório que contém 'GaiaDR3XPspectracorrectionV1' em "</span>
+            <span class="s2">"'package_dir'."</span>
+        <span class="p">)</span>
+
+    <span class="n">codigo</span> <span class="o">=</span> <span class="n">caminho</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s2">"replace"</span><span class="p">)</span>
+    <span class="n">codigo</span> <span class="o">=</span> <span class="n">codigo</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"int(np.where("</span><span class="p">,</span> <span class="s2">"_first_index(np.where("</span><span class="p">)</span>
+
+    <span class="n">modulo</span> <span class="o">=</span> <span class="n">types</span><span class="o">.</span><span class="n">ModuleType</span><span class="p">(</span><span class="s2">"Gaia_Correction_V1_patched"</span><span class="p">)</span>
+    <span class="n">modulo</span><span class="o">.</span><span class="vm">__file__</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">caminho</span><span class="p">)</span>
+    <span class="n">modulo</span><span class="o">.</span><span class="n">_first_index</span> <span class="o">=</span> <span class="n">_first_index</span>
+    <span class="n">exec</span><span class="p">(</span><span class="nb">compile</span><span class="p">(</span><span class="n">codigo</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">caminho</span><span class="p">),</span> <span class="s2">"exec"</span><span class="p">),</span> <span class="n">modulo</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">modulo</span>
+
+
+<div class="viewcode-block" id="correct_spectra">
+<a class="viewcode-back" href="../../api/correction.html#rf_oba_stars.correction.correct_spectra">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">correct_spectra</span><span class="p">(</span>
+    <span class="n">spectra</span><span class="p">:</span> <span class="n">SpectraSet</span><span class="p">,</span>
+    <span class="n">package_dir</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">PathLike</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">truncation</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">absolute_correction</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">verbose</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">log_every</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1000</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Aplica a correção sistemática a todos os espectros do conjunto.</span>
+
+<span class="sd">    :param spectra: Conjunto de espectros a corrigir.</span>
+<span class="sd">    :type spectra: SpectraSet</span>
+<span class="sd">    :param package_dir: Diretório do pacote de correção, repassado a</span>
+<span class="sd">        :func:`load_correction_module`.</span>
+<span class="sd">    :type package_dir: str or pathlib.Path or None</span>
+<span class="sd">    :param truncation: Repassado ao pacote; indica se os espectros foram</span>
+<span class="sd">        gerados com truncamento no GaiaXPy.</span>
+<span class="sd">    :type truncation: bool</span>
+<span class="sd">    :param absolute_correction: Se ``True``, aplica também a calibração</span>
+<span class="sd">        absoluta de fluxo.</span>
+<span class="sd">    :type absolute_correction: bool</span>
+<span class="sd">    :param verbose: Se ``True``, imprime o progresso periodicamente.</span>
+<span class="sd">    :type verbose: bool</span>
+<span class="sd">    :param log_every: Intervalo, em número de espectros, entre as</span>
+<span class="sd">        mensagens de progresso.</span>
+<span class="sd">    :type log_every: int</span>
+<span class="sd">    :returns: Par ``(flux_corrigido, diagnostico)``. O primeiro é a</span>
+<span class="sd">        matriz de espectros corrigidos, de mesma forma que</span>
+<span class="sd">        ``spectra.flux``; o segundo é uma tabela com as colunas ``C2``,</span>
+<span class="sd">        ``C3``, ``caution_C2``, ``caution_C3``, ``caution_G`` e</span>
+<span class="sd">        ``correcao_confiavel``.</span>
+<span class="sd">    :rtype: tuple[numpy.ndarray, pandas.DataFrame]</span>
+
+<span class="sd">    .. rubric:: Exemplo</span>
+
+<span class="sd">    .. code-block:: python</span>
+
+<span class="sd">        &gt;&gt;&gt; flux_cor, diag = correct_spectra(espectros, package_dir="./GaiaXPcorrection-main")</span>
+<span class="sd">        &gt;&gt;&gt; diag["correcao_confiavel"].mean()</span>
+<span class="sd">        0.97</span>
+<span class="sd">    """</span>
+    <span class="n">modulo</span> <span class="o">=</span> <span class="n">load_correction_module</span><span class="p">(</span><span class="n">package_dir</span><span class="p">)</span>
+
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">spectra</span><span class="p">)</span>
+    <span class="n">flux_corrigido</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty_like</span><span class="p">(</span><span class="n">spectra</span><span class="o">.</span><span class="n">flux</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">registros</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="n">magnitudes</span> <span class="o">=</span> <span class="n">spectra</span><span class="o">.</span><span class="n">meta</span><span class="p">[</span><span class="s2">"magnitude"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+        <span class="n">saida</span><span class="p">,</span> <span class="n">caution</span><span class="p">,</span> <span class="n">c2</span><span class="p">,</span> <span class="n">c3</span> <span class="o">=</span> <span class="n">modulo</span><span class="o">.</span><span class="n">correction</span><span class="p">(</span>
+            <span class="n">spectra</span><span class="o">.</span><span class="n">flux</span><span class="p">[</span><span class="n">i</span><span class="p">],</span>
+            <span class="n">magnitudes</span><span class="p">[</span><span class="n">i</span><span class="p">],</span>
+            <span class="n">spectra</span><span class="o">.</span><span class="n">flux_error</span><span class="p">[</span><span class="n">i</span><span class="p">],</span>
+            <span class="n">Truncation</span><span class="o">=</span><span class="n">truncation</span><span class="p">,</span>
+            <span class="n">absolute_correction</span><span class="o">=</span><span class="n">absolute_correction</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">flux_corrigido</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">saida</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="n">caution</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">caution</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+        <span class="n">registros</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">"C2"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">c2</span><span class="p">),</span>
+                <span class="s2">"C3"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">c3</span><span class="p">),</span>
+                <span class="s2">"caution_C2"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">caution</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span>
+                <span class="s2">"caution_C3"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">caution</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span>
+                <span class="s2">"caution_G"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">caution</span><span class="p">[</span><span class="mi">2</span><span class="p">]),</span>
+            <span class="p">}</span>
+        <span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">verbose</span> <span class="ow">and</span> <span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="n">log_every</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  corrigidos </span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> espectros"</span><span class="p">,</span> <span class="n">flush</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="n">diagnostico</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">registros</span><span class="p">)</span>
+    <span class="n">diagnostico</span><span class="p">[</span><span class="s2">"correcao_confiavel"</span><span class="p">]</span> <span class="o">=</span> <span class="n">diagnostico</span><span class="p">[</span><span class="s2">"caution_C2"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span>
+        <span class="n">config</span><span class="o">.</span><span class="n">CAUTION_OK_VALUES</span>
+    <span class="p">)</span> <span class="o">&amp;</span> <span class="n">diagnostico</span><span class="p">[</span><span class="s2">"caution_C3"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">CAUTION_OK_VALUES</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">flux_corrigido</span><span class="p">,</span> <span class="n">diagnostico</span></div>
+
+
+
+<div class="viewcode-block" id="save_correction">
+<a class="viewcode-back" href="../../api/correction.html#rf_oba_stars.correction.save_correction">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">save_correction</span><span class="p">(</span>
+    <span class="n">flux_corrigido</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">diagnostico</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">path</span><span class="p">:</span> <span class="n">PathLike</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Grava em disco o resultado da correção.</span>
+
+<span class="sd">    A correção leva alguns minutos para milhares de espectros; guardar o</span>
+<span class="sd">    resultado evita repeti-la a cada execução do pipeline.</span>
+
+<span class="sd">    :param flux_corrigido: Matriz de espectros corrigidos.</span>
+<span class="sd">    :type flux_corrigido: numpy.ndarray</span>
+<span class="sd">    :param diagnostico: Tabela devolvida por :func:`correct_spectra`.</span>
+<span class="sd">    :type diagnostico: pandas.DataFrame</span>
+<span class="sd">    :param path: Caminho do arquivo ``.npz`` de destino.</span>
+<span class="sd">    :type path: str or pathlib.Path</span>
+<span class="sd">    :returns: Caminho do arquivo gravado.</span>
+<span class="sd">    :rtype: pathlib.Path</span>
+<span class="sd">    """</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="n">path</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">savez_compressed</span><span class="p">(</span>
+        <span class="n">path</span><span class="p">,</span>
+        <span class="n">flux_corrigido</span><span class="o">=</span><span class="n">flux_corrigido</span><span class="p">,</span>
+        <span class="n">colunas</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">diagnostico</span><span class="o">.</span><span class="n">columns</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">),</span>
+        <span class="n">valores</span><span class="o">=</span><span class="n">diagnostico</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">path</span></div>
+
+
+
+<div class="viewcode-block" id="load_correction">
+<a class="viewcode-back" href="../../api/correction.html#rf_oba_stars.correction.load_correction">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">load_correction</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">PathLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Recarrega um resultado de correção gravado por :func:`save_correction`.</span>
+
+<span class="sd">    :param path: Caminho do arquivo ``.npz``.</span>
+<span class="sd">    :type path: str or pathlib.Path</span>
+<span class="sd">    :returns: Par ``(flux_corrigido, diagnostico)``.</span>
+<span class="sd">    :rtype: tuple[numpy.ndarray, pandas.DataFrame]</span>
+<span class="sd">    :raises FileNotFoundError: Se o arquivo não existir.</span>
+<span class="sd">    """</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Cache de correção não encontrado: </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">allow_pickle</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">dados</span><span class="p">:</span>
+        <span class="n">flux_corrigido</span> <span class="o">=</span> <span class="n">dados</span><span class="p">[</span><span class="s2">"flux_corrigido"</span><span class="p">]</span>
+        <span class="n">diagnostico</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+            <span class="n">dados</span><span class="p">[</span><span class="s2">"valores"</span><span class="p">],</span> <span class="n">columns</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">dados</span><span class="p">[</span><span class="s2">"colunas"</span><span class="p">])</span>
+        <span class="p">)</span>
+
+    <span class="n">inteiros</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"caution_C2"</span><span class="p">,</span> <span class="s2">"caution_C3"</span><span class="p">,</span> <span class="s2">"caution_G"</span><span class="p">]</span>
+    <span class="n">diagnostico</span><span class="p">[</span><span class="n">inteiros</span><span class="p">]</span> <span class="o">=</span> <span class="n">diagnostico</span><span class="p">[</span><span class="n">inteiros</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+    <span class="n">diagnostico</span><span class="p">[[</span><span class="s2">"C2"</span><span class="p">,</span> <span class="s2">"C3"</span><span class="p">]]</span> <span class="o">=</span> <span class="n">diagnostico</span><span class="p">[[</span><span class="s2">"C2"</span><span class="p">,</span> <span class="s2">"C3"</span><span class="p">]]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">diagnostico</span><span class="p">[</span><span class="s2">"correcao_confiavel"</span><span class="p">]</span> <span class="o">=</span> <span class="n">diagnostico</span><span class="p">[</span><span class="s2">"correcao_confiavel"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">bool</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">flux_corrigido</span><span class="p">,</span> <span class="n">diagnostico</span></div>
+
+
+
+<div class="viewcode-block" id="summarize_caution">
+<a class="viewcode-back" href="../../api/correction.html#rf_oba_stars.correction.summarize_caution">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">summarize_caution</span><span class="p">(</span><span class="n">diagnostico</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Tabula a distribuição dos códigos de confiabilidade da correção.</span>
+
+<span class="sd">    :param diagnostico: Tabela devolvida por :func:`correct_spectra`.</span>
+<span class="sd">    :type diagnostico: pandas.DataFrame</span>
+<span class="sd">    :returns: Tabela com uma linha por código (0, 1, 2, 3) e uma coluna</span>
+<span class="sd">        por termo corrigido (C2, C3 e G), contendo as contagens.</span>
+<span class="sd">    :rtype: pandas.DataFrame</span>
+<span class="sd">    """</span>
+    <span class="n">colunas</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"caution_C2"</span><span class="p">,</span> <span class="s2">"caution_C3"</span><span class="p">,</span> <span class="s2">"caution_G"</span><span class="p">]</span>
+    <span class="n">resumo</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+        <span class="p">{</span>
+            <span class="n">coluna</span><span class="p">:</span> <span class="n">diagnostico</span><span class="p">[</span><span class="n">coluna</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span>
+            <span class="k">for</span> <span class="n">coluna</span> <span class="ow">in</span> <span class="n">colunas</span>
+            <span class="k">if</span> <span class="n">coluna</span> <span class="ow">in</span> <span class="n">diagnostico</span>
+        <span class="p">}</span>
+    <span class="p">)</span>
+    <span class="n">resumo</span> <span class="o">=</span> <span class="n">resumo</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="n">fill_value</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">resumo</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s2">"codigo_caution"</span>
+    <span class="k">return</span> <span class="n">resumo</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="apply_caution_filter">
+<a class="viewcode-back" href="../../api/correction.html#rf_oba_stars.correction.apply_caution_filter">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">apply_caution_filter</span><span class="p">(</span>
+    <span class="n">spectra</span><span class="p">:</span> <span class="n">SpectraSet</span><span class="p">,</span>
+    <span class="n">diagnostico</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">flux_corrigido</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">SpectraSet</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">Optional</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Descarta estrelas cuja correção de C2 ou C3 é considerada não confiável.</span>
+
+<span class="sd">    Esta etapa não existia no notebook original: o vetor ``caution`` era</span>
+<span class="sd">    calculado, mas nunca usado para filtrar a amostra.</span>
+
+<span class="sd">    :param spectra: Conjunto de espectros.</span>
+<span class="sd">    :type spectra: SpectraSet</span>
+<span class="sd">    :param diagnostico: Tabela devolvida por :func:`correct_spectra`,</span>
+<span class="sd">        alinhada linha a linha com ``spectra``.</span>
+<span class="sd">    :type diagnostico: pandas.DataFrame</span>
+<span class="sd">    :param flux_corrigido: Matriz de espectros corrigidos, filtrada em</span>
+<span class="sd">        conjunto quando informada.</span>
+<span class="sd">    :type flux_corrigido: numpy.ndarray or None</span>
+<span class="sd">    :returns: Tripla ``(spectra, diagnostico, flux_corrigido)`` já</span>
+<span class="sd">        filtrada de forma consistente. O terceiro elemento é ``None`` se</span>
+<span class="sd">        nada tiver sido passado em ``flux_corrigido``.</span>
+<span class="sd">    :rtype: tuple[SpectraSet, pandas.DataFrame, numpy.ndarray or None]</span>
+<span class="sd">    :raises ValueError: Se ``diagnostico`` não tiver o mesmo número de</span>
+<span class="sd">        linhas que ``spectra``.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">diagnostico</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">spectra</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"diagnostico tem </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">diagnostico</span><span class="p">)</span><span class="si">}</span><span class="s2"> linhas e spectra tem </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">spectra</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span>
+        <span class="p">)</span>
+
+    <span class="n">mask</span> <span class="o">=</span> <span class="n">diagnostico</span><span class="p">[</span><span class="s2">"correcao_confiavel"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="n">spectra</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">mask</span><span class="p">),</span>
+        <span class="n">diagnostico</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">mask</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="n">flux_corrigido</span><span class="p">[</span><span class="n">mask</span><span class="p">]</span> <span class="k">if</span> <span class="n">flux_corrigido</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+</pre></div>
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          
+          
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, Beatriz Helena e Silva Pinto
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer no-toc">
+      
+      
+      
+    </aside>
+  </div>
+</div><script src="../../_static/documentation_options.js?v=ed8c9599"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../../_static/translations.js?v=71a39b36"></script>
+    </body>
+</html>

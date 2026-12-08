@@ -1,0 +1,1510 @@
+<!doctype html>
+<html class="no-js" lang="pt-BR" data-content_root="../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><link rel="index" title="Índice" href="../../genindex.html"><link rel="search" title="Buscar" href="../../search.html">
+        <link rel="prefetch" href="../../_static/logo.svg" as="image">
+        <link rel="prefetch" href="../../_static/logo.svg" as="image">
+
+    <link rel="shortcut icon" href="../../_static/logo.svg"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>rf_oba_stars.features - rf_oba_stars v0.7.0</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=c309799c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=9269acca" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #0d1117;
+  --color-code-foreground: #e6edf3;
+  --font-stack: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-stack--monospace: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+  --color-brand-primary: #373256;
+  --color-brand-content: #373256;
+  --color-brand-visited: #373256;
+  --color-foreground-primary: #0D1826;
+  --color-foreground-secondary: #373256;
+  --color-background-primary: #FFFFFF;
+  --color-background-secondary: #FCF1F1;
+  --color-background-hover: #F9DFDF;
+  --color-background-border: #EBD3D0;
+  --color-sidebar-background: #FCF1F1;
+  --color-sidebar-background-border: #EBD3D0;
+  --color-sidebar-brand-text: #373256;
+  --color-sidebar-caption-text: #8A6A60;
+  --color-sidebar-link-text--top-level: #373256;
+  --color-sidebar-item-background--current: #F9DFDF;
+  --color-sidebar-item-background--hover: #F9DFDF;
+  --color-highlighted-background: #ABDFED;
+  --color-inline-code-background: #F9DFDF;
+  --color-api-name: #373256;
+  --color-api-pre-name: #4895D9;
+  --color-api-background: #EEF7FB;
+  --color-api-background-hover: #ABDFED;
+  --color-admonition-title--note: #4895D9;
+  --color-admonition-title-background--note: #E3F3F9;
+  --color-admonition-title--warning: #C98A1E;
+  --color-admonition-title-background--warning: #FDF0D8;
+  --color-admonition-title--tip: #A87866;
+  --color-admonition-title-background--tip: #F6EAE5;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #0d1117;
+  --color-code-foreground: #e6edf3;
+  --color-brand-primary: #F5BA53;
+  --color-brand-content: #ABDFED;
+  --color-brand-visited: #D4AA9B;
+  --color-foreground-primary: #F3ECEE;
+  --color-foreground-secondary: #D4AA9B;
+  --color-background-primary: #0D1826;
+  --color-background-secondary: #112240;
+  --color-background-hover: #373256;
+  --color-background-border: #26355A;
+  --color-sidebar-background: #112240;
+  --color-sidebar-background-border: #26355A;
+  --color-sidebar-brand-text: #F9DFDF;
+  --color-sidebar-caption-text: #D4AA9B;
+  --color-sidebar-link-text--top-level: #F9DFDF;
+  --color-sidebar-item-background--current: #373256;
+  --color-sidebar-item-background--hover: #373256;
+  --color-highlighted-background: #373256;
+  --color-inline-code-background: #1B2D52;
+  --color-api-name: #F5BA53;
+  --color-api-pre-name: #ABDFED;
+  --color-api-background: #112240;
+  --color-api-background-hover: #373256;
+  --color-admonition-title--note: #4895D9;
+  --color-admonition-title-background--note: #15305A;
+  --color-admonition-title--warning: #F5BA53;
+  --color-admonition-title-background--warning: #3A2E1A;
+  --color-admonition-title--tip: #D4AA9B;
+  --color-admonition-title-background--tip: #33283A;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #0d1117;
+  --color-code-foreground: #e6edf3;
+  --color-brand-primary: #F5BA53;
+  --color-brand-content: #ABDFED;
+  --color-brand-visited: #D4AA9B;
+  --color-foreground-primary: #F3ECEE;
+  --color-foreground-secondary: #D4AA9B;
+  --color-background-primary: #0D1826;
+  --color-background-secondary: #112240;
+  --color-background-hover: #373256;
+  --color-background-border: #26355A;
+  --color-sidebar-background: #112240;
+  --color-sidebar-background-border: #26355A;
+  --color-sidebar-brand-text: #F9DFDF;
+  --color-sidebar-caption-text: #D4AA9B;
+  --color-sidebar-link-text--top-level: #F9DFDF;
+  --color-sidebar-item-background--current: #373256;
+  --color-sidebar-item-background--hover: #373256;
+  --color-highlighted-background: #373256;
+  --color-inline-code-background: #1B2D52;
+  --color-api-name: #F5BA53;
+  --color-api-pre-name: #ABDFED;
+  --color-api-background: #112240;
+  --color-api-background-hover: #373256;
+  --color-admonition-title--note: #4895D9;
+  --color-admonition-title-background--note: #15305A;
+  --color-admonition-title--warning: #F5BA53;
+  --color-admonition-title-background--warning: #3A2E1A;
+  --color-admonition-title--tip: #D4AA9B;
+  --color-admonition-title-background--tip: #33283A;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../index.html"><div class="brand">rf_oba_stars <span class='versao'>v0.7.0</span></div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon no-toc" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../../_static/logo.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../../_static/logo.svg" alt="Dark Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">rf_oba_stars <span class='versao'>v0.7.0</span></span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Buscar" name="q" aria-label="Buscar">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Guia</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../guia/instalacao.html">Instalação</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guia/uso.html">Uso rápido</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guia/metodologia.html">Metodologia</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Referência da API</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../api/index.html">Referência da API</a><input aria-label="Toggle navigation of Referência da API" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../api/config.html">rf_oba_stars.config</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/spectra.html">rf_oba_stars.spectra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/correction.html">rf_oba_stars.correction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/features.html">rf_oba_stars.features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/preprocessing.html">rf_oba_stars.preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/eda.html">rf_oba_stars.eda</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/feature_pipeline.html">rf_oba_stars.feature_pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/data.html">rf_oba_stars.data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/splitting.html">rf_oba_stars.splitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/model.html">rf_oba_stars.model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/evaluation.html">rf_oba_stars.evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/pipeline.html">rf_oba_stars.pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/experiments.html">rf_oba_stars.experiments</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon no-toc" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <h1>Código-fonte para rf_oba_stars.features</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Normalização pelo contínuo e extração dos atributos espectrais.</span>
+
+<span class="sd">Concentra a construção da tabela de atributos usada no aprendizado de</span>
+<span class="sd">máquina: profundidades de linha medidas sobre o espectro normalizado</span>
+<span class="sd">pelo contínuo, índices de banda larga (cor e inclinação) e os</span>
+<span class="sd">coeficientes C2 e C3 herdados da correção sistemática.</span>
+
+<span class="sd">.. warning::</span>
+<span class="sd">   Na resolução dos espectros XP amostrados — 2 nm por ponto, com o</span>
+<span class="sd">   perfil instrumental cobrindo várias dezenas de ångströms — nenhuma</span>
+<span class="sd">   linha aparece isolada. Os índices aqui medem *regiões espectrais*</span>
+<span class="sd">   dominadas pela linha nomeada, não a linha em si.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">Tuple</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">config</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.spectra</span><span class="w"> </span><span class="kn">import</span> <span class="n">SpectraSet</span><span class="p">,</span> <span class="n">window_indices</span>
+
+<span class="c1"># ---------------------------------------------------------------------------</span>
+<span class="c1"># Normalização pelo contínuo</span>
+<span class="c1"># ---------------------------------------------------------------------------</span>
+
+
+<div class="viewcode-block" id="normalize_continuum">
+<a class="viewcode-back" href="../../api/features.html#rf_oba_stars.features.normalize_continuum">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">normalize_continuum</span><span class="p">(</span>
+    <span class="n">flux</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">wavelength</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"specutils"</span><span class="p">,</span>
+    <span class="n">median_window</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">51</span><span class="p">,</span>
+    <span class="n">verbose</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Divide cada espectro pelo seu contínuo ajustado.</span>
+
+<span class="sd">    Após a normalização, o contínuo fica em torno de 1 e as linhas de</span>
+<span class="sd">    absorção aparecem como depressões — o que permite medir</span>
+<span class="sd">    profundidades de linha comparáveis entre estrelas de brilhos</span>
+<span class="sd">    diferentes.</span>
+
+<span class="sd">    :param flux: Matriz de fluxos de forma ``(n_estrelas, n_pontos)``.</span>
+<span class="sd">    :type flux: numpy.ndarray</span>
+<span class="sd">    :param wavelength: Grade de comprimentos de onda em nanômetros. Se</span>
+<span class="sd">        ``None``, usa :func:`rf_oba_stars.config.wavelength_grid`.</span>
+<span class="sd">    :type wavelength: numpy.ndarray or None</span>
+<span class="sd">    :param method: ``'specutils'`` reproduz o notebook original,</span>
+<span class="sd">        ajustando o contínuo com</span>
+<span class="sd">        :func:`specutils.fitting.fit_generic_continuum`;</span>
+<span class="sd">        ``'median_filter'`` usa um filtro de mediana móvel, cerca de</span>
+<span class="sd">        vinte vezes mais rápido e sem dependências extras.</span>
+<span class="sd">    :type method: str</span>
+<span class="sd">    :param median_window: Largura da janela de mediana, em número de</span>
+<span class="sd">        pontos. Deve ser bem maior que a largura típica das linhas.</span>
+<span class="sd">    :type median_window: int</span>
+<span class="sd">    :param verbose: Se ``True``, imprime o progresso a cada 1000</span>
+<span class="sd">        espectros no modo ``'specutils'``.</span>
+<span class="sd">    :type verbose: bool</span>
+<span class="sd">    :returns: Matriz de fluxos normalizados, mesma forma da entrada.</span>
+<span class="sd">    :rtype: numpy.ndarray</span>
+<span class="sd">    :raises ValueError: Se ``method`` não for um dos valores aceitos.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">wavelength</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">wavelength</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">wavelength_grid</span><span class="p">()</span>
+
+    <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"median_filter"</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.ndimage</span><span class="w"> </span><span class="kn">import</span> <span class="n">median_filter</span>
+
+        <span class="n">continuo</span> <span class="o">=</span> <span class="n">median_filter</span><span class="p">(</span><span class="n">flux</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">median_window</span><span class="p">),</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"nearest"</span><span class="p">)</span>
+        <span class="n">continuo</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">continuo</span> <span class="o">==</span> <span class="mi">0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">continuo</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">flux</span> <span class="o">/</span> <span class="n">continuo</span>
+
+    <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"specutils"</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">astropy</span><span class="w"> </span><span class="kn">import</span> <span class="n">units</span> <span class="k">as</span> <span class="n">u</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">specutils</span><span class="w"> </span><span class="kn">import</span> <span class="n">Spectrum</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">specutils.fitting</span><span class="w"> </span><span class="kn">import</span> <span class="n">fit_generic_continuum</span>
+
+        <span class="n">unidade</span> <span class="o">=</span> <span class="n">u</span><span class="o">.</span><span class="n">W</span> <span class="o">/</span> <span class="p">(</span><span class="n">u</span><span class="o">.</span><span class="n">m</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">u</span><span class="o">.</span><span class="n">nm</span><span class="p">)</span>
+        <span class="n">eixo</span> <span class="o">=</span> <span class="n">wavelength</span> <span class="o">*</span> <span class="n">u</span><span class="o">.</span><span class="n">nm</span>
+        <span class="n">normalizado</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty_like</span><span class="p">(</span><span class="n">flux</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">flux</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]):</span>
+            <span class="n">espectro</span> <span class="o">=</span> <span class="n">Spectrum</span><span class="p">(</span><span class="n">spectral_axis</span><span class="o">=</span><span class="n">eixo</span><span class="p">,</span> <span class="n">flux</span><span class="o">=</span><span class="n">flux</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="n">unidade</span><span class="p">)</span>
+            <span class="n">modelo</span> <span class="o">=</span> <span class="n">fit_generic_continuum</span><span class="p">(</span><span class="n">espectro</span><span class="p">,</span> <span class="n">median_window</span><span class="o">=</span><span class="n">median_window</span><span class="p">)</span>
+            <span class="n">normalizado</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">espectro</span> <span class="o">/</span> <span class="n">modelo</span><span class="p">(</span><span class="n">espectro</span><span class="o">.</span><span class="n">spectral_axis</span><span class="p">))</span><span class="o">.</span><span class="n">flux</span><span class="o">.</span><span class="n">value</span>
+
+            <span class="k">if</span> <span class="n">verbose</span> <span class="ow">and</span> <span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="mi">1000</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  normalizados </span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">flux</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> espectros"</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">normalizado</span>
+
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"method='</span><span class="si">{</span><span class="n">method</span><span class="si">}</span><span class="s2">' inválido; use 'specutils' ou 'median_filter'."</span>
+    <span class="p">)</span></div>
+
+
+
+<span class="c1"># ---------------------------------------------------------------------------</span>
+<span class="c1"># Medidas elementares</span>
+<span class="c1"># ---------------------------------------------------------------------------</span>
+
+
+<div class="viewcode-block" id="band_mean">
+<a class="viewcode-back" href="../../api/features.html#rf_oba_stars.features.band_mean">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">band_mean</span><span class="p">(</span><span class="n">flux</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">start</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">stop</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Média do fluxo dentro de uma janela de índices.</span>
+
+<span class="sd">    :param flux: Matriz de fluxos de forma ``(n_estrelas, n_pontos)``.</span>
+<span class="sd">    :type flux: numpy.ndarray</span>
+<span class="sd">    :param start: Índice inicial da janela (inclusivo).</span>
+<span class="sd">    :type start: int</span>
+<span class="sd">    :param stop: Índice final da janela (exclusivo).</span>
+<span class="sd">    :type stop: int</span>
+<span class="sd">    :returns: Vetor com uma média por estrela.</span>
+<span class="sd">    :rtype: numpy.ndarray</span>
+<span class="sd">    :raises ValueError: Se a janela for vazia ou extrapolar o espectro.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">start</span> <span class="o">&lt;</span> <span class="n">stop</span> <span class="o">&lt;=</span> <span class="n">flux</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Janela (</span><span class="si">{</span><span class="n">start</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">stop</span><span class="si">}</span><span class="s2">) inválida para espectros com "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">flux</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> pontos."</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">flux</span><span class="p">[:,</span> <span class="n">start</span><span class="p">:</span><span class="n">stop</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="line_depth">
+<a class="viewcode-back" href="../../api/features.html#rf_oba_stars.features.line_depth">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">line_depth</span><span class="p">(</span>
+    <span class="n">flux_norm</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">center_nm</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">half_width_nm</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">LINE_HALF_WIDTH_NM</span><span class="p">,</span>
+    <span class="n">wavelength</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Profundidade de uma linha no espectro normalizado pelo contínuo.</span>
+
+<span class="sd">    Definida como :math:`1 - \\overline{F_{norm}}` na janela da linha.</span>
+<span class="sd">    Valores positivos indicam absorção; negativos, emissão.</span>
+
+<span class="sd">    :param flux_norm: Matriz de fluxos já normalizados pelo contínuo.</span>
+<span class="sd">    :type flux_norm: numpy.ndarray</span>
+<span class="sd">    :param center_nm: Comprimento de onda central da linha, em</span>
+<span class="sd">        nanômetros.</span>
+<span class="sd">    :type center_nm: float</span>
+<span class="sd">    :param half_width_nm: Semilargura da janela de integração, em</span>
+<span class="sd">        nanômetros.</span>
+<span class="sd">    :type half_width_nm: float</span>
+<span class="sd">    :param wavelength: Grade de comprimentos de onda. Se ``None``, usa a</span>
+<span class="sd">        grade padrão do Gaia.</span>
+<span class="sd">    :type wavelength: numpy.ndarray or None</span>
+<span class="sd">    :returns: Vetor de profundidades, uma por estrela.</span>
+<span class="sd">    :rtype: numpy.ndarray</span>
+<span class="sd">    """</span>
+    <span class="n">inicio</span><span class="p">,</span> <span class="n">fim</span> <span class="o">=</span> <span class="n">window_indices</span><span class="p">(</span><span class="n">center_nm</span><span class="p">,</span> <span class="n">half_width_nm</span><span class="p">,</span> <span class="n">wavelength</span><span class="p">)</span>
+    <span class="k">return</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="n">band_mean</span><span class="p">(</span><span class="n">flux_norm</span><span class="p">,</span> <span class="n">inicio</span><span class="p">,</span> <span class="n">fim</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="band_ratio">
+<a class="viewcode-back" href="../../api/features.html#rf_oba_stars.features.band_ratio">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">band_ratio</span><span class="p">(</span>
+    <span class="n">flux</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">numerator</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span>
+    <span class="n">denominator</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Razão entre as médias de fluxo de duas janelas de índices.</span>
+
+<span class="sd">    :param flux: Matriz de fluxos de forma ``(n_estrelas, n_pontos)``.</span>
+<span class="sd">    :type flux: numpy.ndarray</span>
+<span class="sd">    :param numerator: Par ``(inicio, fim)`` da janela do numerador.</span>
+<span class="sd">    :type numerator: tuple[int, int]</span>
+<span class="sd">    :param denominator: Par ``(inicio, fim)`` da janela do denominador.</span>
+<span class="sd">    :type denominator: tuple[int, int]</span>
+<span class="sd">    :returns: Vetor de razões, uma por estrela.</span>
+<span class="sd">    :rtype: numpy.ndarray</span>
+<span class="sd">    """</span>
+    <span class="n">num</span> <span class="o">=</span> <span class="n">band_mean</span><span class="p">(</span><span class="n">flux</span><span class="p">,</span> <span class="o">*</span><span class="n">numerator</span><span class="p">)</span>
+    <span class="n">den</span> <span class="o">=</span> <span class="n">band_mean</span><span class="p">(</span><span class="n">flux</span><span class="p">,</span> <span class="o">*</span><span class="n">denominator</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">divide</span><span class="p">(</span><span class="n">num</span><span class="p">,</span> <span class="n">den</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">full_like</span><span class="p">(</span><span class="n">num</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">),</span> <span class="n">where</span><span class="o">=</span><span class="n">den</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># ---------------------------------------------------------------------------</span>
+<span class="c1"># Índice de três bandas (pseudo-largura equivalente)</span>
+<span class="c1"># ---------------------------------------------------------------------------</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_band_slice</span><span class="p">(</span>
+    <span class="n">banda</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span>
+    <span class="n">wavelength</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">slice</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Converte uma banda em nanômetros na fatia de índices correspondente.</span>
+
+<span class="sd">    :param banda: Par ``(inicio_nm, fim_nm)``, ambos inclusivos.</span>
+<span class="sd">    :type banda: tuple[float, float]</span>
+<span class="sd">    :param wavelength: Grade de comprimentos de onda, em nanômetros.</span>
+<span class="sd">    :type wavelength: numpy.ndarray</span>
+<span class="sd">    :returns: Fatia que seleciona os pontos dentro da banda.</span>
+<span class="sd">    :rtype: slice</span>
+<span class="sd">    :raises ValueError: Se a banda não contiver nenhum ponto da grade.</span>
+<span class="sd">    """</span>
+    <span class="n">inicio</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">wavelength</span><span class="p">,</span> <span class="n">banda</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">side</span><span class="o">=</span><span class="s2">"left"</span><span class="p">))</span>
+    <span class="n">fim</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">wavelength</span><span class="p">,</span> <span class="n">banda</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">side</span><span class="o">=</span><span class="s2">"right"</span><span class="p">))</span>
+
+    <span class="k">if</span> <span class="n">fim</span> <span class="o">&lt;=</span> <span class="n">inicio</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"A banda </span><span class="si">{</span><span class="n">banda</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">–</span><span class="si">{</span><span class="n">banda</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> nm não contém nenhum ponto da grade "</span>
+            <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="n">wavelength</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">–</span><span class="si">{</span><span class="n">wavelength</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> nm)."</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="nb">slice</span><span class="p">(</span><span class="n">inicio</span><span class="p">,</span> <span class="n">fim</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">line_index</span><span class="p">(</span>
+    <span class="n">flux</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">bands</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]],</span>
+    <span class="n">wavelength</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">in_angstrom</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Mede a pseudo-largura equivalente de uma feição, no estilo Lick/IDS.</span>
+
+<span class="sd">    O pseudo-contínuo é definido **localmente**, por uma reta que liga os</span>
+<span class="sd">    fluxos médios das duas bandas laterais, avaliados nos comprimentos de</span>
+<span class="sd">    onda médios de cada banda. O índice é</span>
+
+<span class="sd">    .. math::</span>
+
+<span class="sd">       I = \\int_{\\lambda_1}^{\\lambda_2}</span>
+<span class="sd">           \\left( 1 - \\frac{F(\\lambda)}{F_C(\\lambda)} \\right) d\\lambda</span>
+
+<span class="sd">    integrado sobre a banda central. Valores positivos indicam absorção;</span>
+<span class="sd">    negativos, emissão.</span>
+
+<span class="sd">    Diferente de :func:`line_depth`, este índice **não** exige a</span>
+<span class="sd">    normalização global pelo contínuo: ele traz o próprio contínuo de</span>
+<span class="sd">    referência, o que o torna imune a erros do ajuste global — relevante</span>
+<span class="sd">    nos espectros XP, onde a representação por funções de Hermite produz</span>
+<span class="sd">    oscilações espúrias, sobretudo nas bordas da faixa.</span>
+
+<span class="sd">    Quando apenas uma banda lateral é informada, o pseudo-contínuo é</span>
+<span class="sd">    constante e igual à média dessa banda. Isso é necessário na região</span>
+<span class="sd">    azul do espectro de estrelas OBA, onde a série de Balmer não deixa</span>
+<span class="sd">    contínuo limpo dos dois lados.</span>
+
+<span class="sd">    :param flux: Matriz de fluxos de forma ``(n_estrelas, n_pontos)``,</span>
+<span class="sd">        em unidades arbitrárias mas consistentes. Use o fluxo</span>
+<span class="sd">        **não** normalizado.</span>
+<span class="sd">    :type flux: numpy.ndarray</span>
+<span class="sd">    :param bands: Dicionário com a chave obrigatória ``'center'`` e ao</span>
+<span class="sd">        menos uma das chaves ``'blue'`` e ``'red'``, cada valor sendo um</span>
+<span class="sd">        par ``(inicio_nm, fim_nm)``.</span>
+<span class="sd">    :type bands: dict[str, tuple[float, float]]</span>
+<span class="sd">    :param wavelength: Grade de comprimentos de onda. Se ``None``, usa a</span>
+<span class="sd">        grade padrão do Gaia.</span>
+<span class="sd">    :type wavelength: numpy.ndarray or None</span>
+<span class="sd">    :param in_angstrom: Se ``True``, devolve o índice em ångströms, como</span>
+<span class="sd">        é convenção na literatura de índices espectrais; se ``False``,</span>
+<span class="sd">        em nanômetros.</span>
+<span class="sd">    :type in_angstrom: bool</span>
+<span class="sd">    :returns: Vetor de pseudo-larguras equivalentes, uma por estrela.</span>
+<span class="sd">    :rtype: numpy.ndarray</span>
+<span class="sd">    :raises KeyError: Se ``'center'`` estiver ausente ou se nenhuma</span>
+<span class="sd">        banda lateral for informada.</span>
+<span class="sd">    :raises ValueError: Se alguma banda cair fora da grade.</span>
+
+<span class="sd">    .. rubric:: Exemplo</span>
+
+<span class="sd">    .. code-block:: python</span>
+
+<span class="sd">        &gt;&gt;&gt; ew = line_index(espectros.flux, config.LINE_BANDS["h_beta"])</span>
+<span class="sd">        &gt;&gt;&gt; ew[:3].round(2)</span>
+<span class="sd">        array([ 8.14, 11.90, 13.02])</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">wavelength</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">wavelength</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">wavelength_grid</span><span class="p">()</span>
+
+    <span class="k">if</span> <span class="s2">"center"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">bands</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="s2">"A banda 'center' é obrigatória."</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s2">"blue"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">bands</span> <span class="ow">and</span> <span class="s2">"red"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">bands</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="s2">"Informe ao menos uma banda lateral ('blue' ou 'red')."</span><span class="p">)</span>
+
+    <span class="n">fatia_central</span> <span class="o">=</span> <span class="n">_band_slice</span><span class="p">(</span><span class="n">bands</span><span class="p">[</span><span class="s2">"center"</span><span class="p">],</span> <span class="n">wavelength</span><span class="p">)</span>
+    <span class="n">lam</span> <span class="o">=</span> <span class="n">wavelength</span><span class="p">[</span><span class="n">fatia_central</span><span class="p">]</span>
+    <span class="n">delta</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">wavelength</span><span class="p">)))</span>
+
+    <span class="n">laterais</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">lado</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"blue"</span><span class="p">,</span> <span class="s2">"red"</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">lado</span> <span class="ow">in</span> <span class="n">bands</span><span class="p">:</span>
+            <span class="n">fatia</span> <span class="o">=</span> <span class="n">_band_slice</span><span class="p">(</span><span class="n">bands</span><span class="p">[</span><span class="n">lado</span><span class="p">],</span> <span class="n">wavelength</span><span class="p">)</span>
+            <span class="n">laterais</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">wavelength</span><span class="p">[</span><span class="n">fatia</span><span class="p">])),</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">flux</span><span class="p">[:,</span> <span class="n">fatia</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+            <span class="p">)</span>
+
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">laterais</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="p">(</span><span class="n">lam_azul</span><span class="p">,</span> <span class="n">f_azul</span><span class="p">),</span> <span class="p">(</span><span class="n">lam_verm</span><span class="p">,</span> <span class="n">f_verm</span><span class="p">)</span> <span class="o">=</span> <span class="n">laterais</span>
+        <span class="n">inclinacao</span> <span class="o">=</span> <span class="p">(</span><span class="n">f_verm</span> <span class="o">-</span> <span class="n">f_azul</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">lam_verm</span> <span class="o">-</span> <span class="n">lam_azul</span><span class="p">)</span>
+        <span class="n">continuo</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">f_azul</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">+</span> <span class="n">inclinacao</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">lam</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:]</span> <span class="o">-</span> <span class="n">lam_azul</span><span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">continuo</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">laterais</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">][:,</span> <span class="kc">None</span><span class="p">],</span> <span class="n">lam</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+    <span class="n">razao</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">divide</span><span class="p">(</span>
+        <span class="n">flux</span><span class="p">[:,</span> <span class="n">fatia_central</span><span class="p">],</span>
+        <span class="n">continuo</span><span class="p">,</span>
+        <span class="n">out</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">full_like</span><span class="p">(</span><span class="n">continuo</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">),</span>
+        <span class="n">where</span><span class="o">=</span><span class="n">continuo</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">indice</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">razao</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">delta</span>
+
+    <span class="k">return</span> <span class="n">indice</span> <span class="o">*</span> <span class="mf">10.0</span> <span class="k">if</span> <span class="n">in_angstrom</span> <span class="k">else</span> <span class="n">indice</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">compute_line_indices</span><span class="p">(</span>
+    <span class="n">flux</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">lines</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">DEFAULT_LINES</span><span class="p">,</span>
+    <span class="n">wavelength</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">bands</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">in_angstrom</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Calcula o índice de três bandas de cada linha listada.</span>
+
+<span class="sd">    :param flux: Matriz de fluxos **não** normalizados.</span>
+<span class="sd">    :type flux: numpy.ndarray</span>
+<span class="sd">    :param lines: Nomes das linhas a medir, presentes em ``bands``.</span>
+<span class="sd">    :type lines: collections.abc.Iterable[str]</span>
+<span class="sd">    :param wavelength: Grade de comprimentos de onda. Se ``None``, usa a</span>
+<span class="sd">        grade padrão do Gaia.</span>
+<span class="sd">    :type wavelength: numpy.ndarray or None</span>
+<span class="sd">    :param bands: Dicionário de bandas. Se ``None``, usa</span>
+<span class="sd">        :data:`rf_oba_stars.config.LINE_BANDS`.</span>
+<span class="sd">    :type bands: dict or None</span>
+<span class="sd">    :param in_angstrom: Unidade do resultado, repassada a</span>
+<span class="sd">        :func:`line_index`.</span>
+<span class="sd">    :type in_angstrom: bool</span>
+<span class="sd">    :returns: Tabela com uma coluna ``'ew_&lt;linha&gt;'`` por linha pedida.</span>
+<span class="sd">    :rtype: pandas.DataFrame</span>
+<span class="sd">    :raises KeyError: Se alguma linha não tiver bandas definidas.</span>
+<span class="sd">    """</span>
+    <span class="n">bands</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">LINE_BANDS</span> <span class="k">if</span> <span class="n">bands</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">bands</span>
+
+    <span class="n">colunas</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">nome</span> <span class="ow">in</span> <span class="n">lines</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">nome</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">bands</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Linha '</span><span class="si">{</span><span class="n">nome</span><span class="si">}</span><span class="s2">' sem bandas definidas. Disponíveis: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">bands</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+            <span class="p">)</span>
+        <span class="n">colunas</span><span class="p">[</span><span class="sa">f</span><span class="s2">"ew_</span><span class="si">{</span><span class="n">nome</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="o">=</span> <span class="n">line_index</span><span class="p">(</span>
+            <span class="n">flux</span><span class="p">,</span> <span class="n">bands</span><span class="p">[</span><span class="n">nome</span><span class="p">],</span> <span class="n">wavelength</span><span class="p">,</span> <span class="n">in_angstrom</span><span class="o">=</span><span class="n">in_angstrom</span>
+        <span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">colunas</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="balmer_jump">
+<a class="viewcode-back" href="../../api/features.html#rf_oba_stars.features.balmer_jump">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">balmer_jump</span><span class="p">(</span>
+    <span class="n">flux</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">wavelength</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">bands</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Mede o salto de Balmer, em magnitudes.</span>
+
+<span class="sd">    A descontinuidade em 364,6 nm, produzida pela ionização do hidrogênio</span>
+<span class="sd">    a partir do nível :math:`n = 2`, é o diagnóstico clássico de</span>
+<span class="sd">    temperatura efetiva para estrelas OBA. Ao contrário das linhas</span>
+<span class="sd">    individuais, é perfeitamente resolvida na amostragem do XP: a razão</span>
+<span class="sd">    de fluxo entre as bandas cresce de forma monótona de O para A.</span>
+
+<span class="sd">    .. math::</span>
+
+<span class="sd">       D_B = 2{,}5 \\log_{10}</span>
+<span class="sd">             \\left( \\overline{F_{vermelho}} / \\overline{F_{azul}} \\right)</span>
+
+<span class="sd">    :param flux: Matriz de fluxos **não** normalizados.</span>
+<span class="sd">    :type flux: numpy.ndarray</span>
+<span class="sd">    :param wavelength: Grade de comprimentos de onda. Se ``None``, usa a</span>
+<span class="sd">        grade padrão do Gaia.</span>
+<span class="sd">    :type wavelength: numpy.ndarray or None</span>
+<span class="sd">    :param bands: Dicionário com as chaves ``'blue'`` e ``'red'``. Se</span>
+<span class="sd">        ``None``, usa</span>
+<span class="sd">        :data:`rf_oba_stars.config.BALMER_JUMP_BANDS`.</span>
+<span class="sd">    :type bands: dict[str, tuple[float, float]] or None</span>
+<span class="sd">    :returns: Vetor com o salto de Balmer de cada estrela, em</span>
+<span class="sd">        magnitudes.</span>
+<span class="sd">    :rtype: numpy.ndarray</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">wavelength</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">wavelength</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">wavelength_grid</span><span class="p">()</span>
+    <span class="n">bands</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">BALMER_JUMP_BANDS</span> <span class="k">if</span> <span class="n">bands</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">bands</span>
+
+    <span class="n">azul</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">flux</span><span class="p">[:,</span> <span class="n">_band_slice</span><span class="p">(</span><span class="n">bands</span><span class="p">[</span><span class="s2">"blue"</span><span class="p">],</span> <span class="n">wavelength</span><span class="p">)],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">vermelho</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">flux</span><span class="p">[:,</span> <span class="n">_band_slice</span><span class="p">(</span><span class="n">bands</span><span class="p">[</span><span class="s2">"red"</span><span class="p">],</span> <span class="n">wavelength</span><span class="p">)],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+    <span class="n">razao</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">divide</span><span class="p">(</span>
+        <span class="n">vermelho</span><span class="p">,</span> <span class="n">azul</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">full_like</span><span class="p">(</span><span class="n">azul</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">),</span> <span class="n">where</span><span class="o">=</span><span class="n">azul</span> <span class="o">&gt;</span> <span class="mi">0</span>
+    <span class="p">)</span>
+    <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">divide</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">invalid</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">):</span>
+        <span class="k">return</span> <span class="mf">2.5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">razao</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="n">razao</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">))</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">band_shift_scan</span><span class="p">(</span>
+    <span class="n">flux</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">y</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">line</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">shifts_nm</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="o">-</span><span class="mi">12</span><span class="p">,</span> <span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="o">-</span><span class="mi">8</span><span class="p">,</span> <span class="o">-</span><span class="mi">6</span><span class="p">,</span> <span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span>
+    <span class="n">wavelength</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">bands</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Testa a sensibilidade de um índice ao deslocamento da banda central.</span>
+
+<span class="sd">    Ferramenta de validação empírica das bandas. Desloca a banda central</span>
+<span class="sd">    em torno da posição nominal, mantendo as laterais fixas, e mede em</span>
+<span class="sd">    cada posição o poder de separação entre as classes espectrais pela</span>
+<span class="sd">    estatística F da análise de variância.</span>
+
+<span class="sd">    Uma banda bem posicionada produz um **máximo local** de separação no</span>
+<span class="sd">    deslocamento zero. Se a separação cresce monotonicamente até a borda</span>
+<span class="sd">    da varredura, a banda está fora do lugar — foi exatamente o que</span>
+<span class="sd">    ocorreu com as janelas herdadas do notebook original.</span>
+
+<span class="sd">    :param flux: Matriz de fluxos não normalizados.</span>
+<span class="sd">    :type flux: numpy.ndarray</span>
+<span class="sd">    :param y: Classes espectrais, uma por estrela.</span>
+<span class="sd">    :type y: collections.abc.Sequence[str]</span>
+<span class="sd">    :param line: Nome da linha a testar.</span>
+<span class="sd">    :type line: str</span>
+<span class="sd">    :param shifts_nm: Deslocamentos a aplicar à banda central, em</span>
+<span class="sd">        nanômetros.</span>
+<span class="sd">    :type shifts_nm: collections.abc.Sequence[float]</span>
+<span class="sd">    :param wavelength: Grade de comprimentos de onda. Se ``None``, usa a</span>
+<span class="sd">        grade padrão do Gaia.</span>
+<span class="sd">    :type wavelength: numpy.ndarray or None</span>
+<span class="sd">    :param bands: Dicionário de bandas. Se ``None``, usa</span>
+<span class="sd">        :data:`rf_oba_stars.config.LINE_BANDS`.</span>
+<span class="sd">    :type bands: dict or None</span>
+<span class="sd">    :returns: Tabela com as colunas ``deslocamento_nm``,</span>
+<span class="sd">        ``centro_nm``, ``f_anova`` e a média do índice em cada classe.</span>
+<span class="sd">    :rtype: pandas.DataFrame</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.feature_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">f_classif</span>
+
+    <span class="k">if</span> <span class="n">wavelength</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">wavelength</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">wavelength_grid</span><span class="p">()</span>
+    <span class="n">bands</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">LINE_BANDS</span> <span class="k">if</span> <span class="n">bands</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">bands</span>
+
+    <span class="n">base</span> <span class="o">=</span> <span class="n">bands</span><span class="p">[</span><span class="n">line</span><span class="p">]</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+
+    <span class="n">linhas</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">shift</span> <span class="ow">in</span> <span class="n">shifts_nm</span><span class="p">:</span>
+        <span class="n">deslocada</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">base</span><span class="p">)</span>
+        <span class="n">deslocada</span><span class="p">[</span><span class="s2">"center"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">base</span><span class="p">[</span><span class="s2">"center"</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">shift</span><span class="p">,</span>
+            <span class="n">base</span><span class="p">[</span><span class="s2">"center"</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">shift</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">valores</span> <span class="o">=</span> <span class="n">line_index</span><span class="p">(</span><span class="n">flux</span><span class="p">,</span> <span class="n">deslocada</span><span class="p">,</span> <span class="n">wavelength</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+            <span class="k">continue</span>
+
+        <span class="n">finitos</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">valores</span><span class="p">)</span>
+        <span class="n">f_stat</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">f_classif</span><span class="p">(</span><span class="n">valores</span><span class="p">[</span><span class="n">finitos</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="n">finitos</span><span class="p">])[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>
+
+        <span class="n">registro</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"deslocamento_nm"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">shift</span><span class="p">),</span>
+            <span class="s2">"centro_nm"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">deslocada</span><span class="p">[</span><span class="s2">"center"</span><span class="p">])),</span>
+            <span class="s2">"f_anova"</span><span class="p">:</span> <span class="n">f_stat</span><span class="p">,</span>
+        <span class="p">}</span>
+        <span class="k">for</span> <span class="n">classe</span> <span class="ow">in</span> <span class="n">config</span><span class="o">.</span><span class="n">CLASS_ORDER</span><span class="p">:</span>
+            <span class="n">mask</span> <span class="o">=</span> <span class="n">finitos</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">y</span> <span class="o">==</span> <span class="n">classe</span><span class="p">)</span>
+            <span class="n">registro</span><span class="p">[</span><span class="sa">f</span><span class="s2">"media_</span><span class="si">{</span><span class="n">classe</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">valores</span><span class="p">[</span><span class="n">mask</span><span class="p">]))</span> <span class="k">if</span> <span class="n">mask</span><span class="o">.</span><span class="n">any</span><span class="p">()</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+            <span class="p">)</span>
+        <span class="n">linhas</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">registro</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">linhas</span><span class="p">)</span>
+
+
+<span class="c1"># ---------------------------------------------------------------------------</span>
+<span class="c1"># Conjuntos de atributos</span>
+<span class="c1"># ---------------------------------------------------------------------------</span>
+
+
+<div class="viewcode-block" id="compute_line_features">
+<a class="viewcode-back" href="../../api/features.html#rf_oba_stars.features.compute_line_features">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">compute_line_features</span><span class="p">(</span>
+    <span class="n">flux_norm</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">lines</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">DEFAULT_LINES</span><span class="p">,</span>
+    <span class="n">half_width_nm</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">LINE_HALF_WIDTH_NM</span><span class="p">,</span>
+    <span class="n">wavelength</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">catalog</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Calcula a profundidade das linhas listadas, uma coluna por linha.</span>
+
+<span class="sd">    :param flux_norm: Matriz de fluxos normalizados pelo contínuo.</span>
+<span class="sd">    :type flux_norm: numpy.ndarray</span>
+<span class="sd">    :param lines: Nomes das linhas a medir, presentes em ``catalog``.</span>
+<span class="sd">    :type lines: collections.abc.Iterable[str]</span>
+<span class="sd">    :param half_width_nm: Semilargura das janelas, em nanômetros.</span>
+<span class="sd">    :type half_width_nm: float</span>
+<span class="sd">    :param wavelength: Grade de comprimentos de onda. Se ``None``, usa a</span>
+<span class="sd">        grade padrão do Gaia.</span>
+<span class="sd">    :type wavelength: numpy.ndarray or None</span>
+<span class="sd">    :param catalog: Dicionário ``nome -&gt; comprimento de onda (nm)``. Se</span>
+<span class="sd">        ``None``, usa</span>
+<span class="sd">        :data:`rf_oba_stars.config.LINE_CATALOG_NM`.</span>
+<span class="sd">    :type catalog: dict[str, float] or None</span>
+<span class="sd">    :returns: Tabela com uma coluna ``'depth_&lt;linha&gt;'`` por linha pedida.</span>
+<span class="sd">    :rtype: pandas.DataFrame</span>
+<span class="sd">    :raises KeyError: Se alguma linha não constar do catálogo.</span>
+<span class="sd">    """</span>
+    <span class="n">catalog</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">LINE_CATALOG_NM</span> <span class="k">if</span> <span class="n">catalog</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">catalog</span>
+
+    <span class="n">colunas</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">nome</span> <span class="ow">in</span> <span class="n">lines</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">nome</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">catalog</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Linha '</span><span class="si">{</span><span class="n">nome</span><span class="si">}</span><span class="s2">' ausente do catálogo. "</span>
+                <span class="sa">f</span><span class="s2">"Disponíveis: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">catalog</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+            <span class="p">)</span>
+        <span class="n">colunas</span><span class="p">[</span><span class="sa">f</span><span class="s2">"depth_</span><span class="si">{</span><span class="n">nome</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="o">=</span> <span class="n">line_depth</span><span class="p">(</span>
+            <span class="n">flux_norm</span><span class="p">,</span> <span class="n">catalog</span><span class="p">[</span><span class="n">nome</span><span class="p">],</span> <span class="n">half_width_nm</span><span class="p">,</span> <span class="n">wavelength</span>
+        <span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">colunas</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="compute_legacy_indices">
+<a class="viewcode-back" href="../../api/features.html#rf_oba_stars.features.compute_legacy_indices">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">compute_legacy_indices</span><span class="p">(</span>
+    <span class="n">flux_norm</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">windows</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Reproduz os índices do notebook original, com as janelas fixas.</span>
+
+<span class="sd">    Mantido para permitir a comparação direta com os resultados</span>
+<span class="sd">    anteriores. Os rótulos ``he_ii``, ``he_i`` e ``hbeta_deep`` **não**</span>
+<span class="sd">    correspondem aos comprimentos de onda dessas linhas — use</span>
+<span class="sd">    :func:`audit_legacy_windows` para verificar.</span>
+
+<span class="sd">    :param flux_norm: Matriz de fluxos normalizados pelo contínuo.</span>
+<span class="sd">    :type flux_norm: numpy.ndarray</span>
+<span class="sd">    :param windows: Dicionário de janelas no formato de</span>
+<span class="sd">        :data:`rf_oba_stars.config.LEGACY_INDEX_WINDOWS`. Se ``None``,</span>
+<span class="sd">        usa o padrão.</span>
+<span class="sd">    :type windows: dict or None</span>
+<span class="sd">    :returns: Tabela com as colunas ``he_ii``, ``he_i``, ``mg_ii`` e</span>
+<span class="sd">        ``hbeta_deep``.</span>
+<span class="sd">    :rtype: pandas.DataFrame</span>
+<span class="sd">    """</span>
+    <span class="n">windows</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">LEGACY_INDEX_WINDOWS</span> <span class="k">if</span> <span class="n">windows</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">windows</span>
+
+    <span class="n">colunas</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">nome</span><span class="p">,</span> <span class="n">janelas</span> <span class="ow">in</span> <span class="n">windows</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">razao</span> <span class="o">=</span> <span class="n">band_ratio</span><span class="p">(</span><span class="n">flux_norm</span><span class="p">,</span> <span class="n">janelas</span><span class="p">[</span><span class="s2">"numerador"</span><span class="p">],</span> <span class="n">janelas</span><span class="p">[</span><span class="s2">"denominador"</span><span class="p">])</span>
+        <span class="c1"># 'hbeta_deep' era definido no notebook como profundidade (1 - razão).</span>
+        <span class="n">colunas</span><span class="p">[</span><span class="n">nome</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="n">razao</span> <span class="k">if</span> <span class="n">nome</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"_deep"</span><span class="p">)</span> <span class="k">else</span> <span class="n">razao</span>
+
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">colunas</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="audit_legacy_windows">
+<a class="viewcode-back" href="../../api/features.html#rf_oba_stars.features.audit_legacy_windows">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">audit_legacy_windows</span><span class="p">(</span>
+    <span class="n">windows</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">wavelength</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">catalog</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Traduz as janelas de índices herdadas para comprimentos de onda.</span>
+
+<span class="sd">    Ferramenta de diagnóstico: para cada janela usada no notebook</span>
+<span class="sd">    original, informa a faixa em nanômetros que ela realmente cobre e a</span>
+<span class="sd">    linha do catálogo mais próxima do seu centro.</span>
+
+<span class="sd">    :param windows: Dicionário de janelas. Se ``None``, usa</span>
+<span class="sd">        :data:`rf_oba_stars.config.LEGACY_INDEX_WINDOWS`.</span>
+<span class="sd">    :type windows: dict or None</span>
+<span class="sd">    :param wavelength: Grade de comprimentos de onda. Se ``None``, usa a</span>
+<span class="sd">        grade padrão do Gaia.</span>
+<span class="sd">    :type wavelength: numpy.ndarray or None</span>
+<span class="sd">    :param catalog: Catálogo de linhas. Se ``None``, usa</span>
+<span class="sd">        :data:`rf_oba_stars.config.LINE_CATALOG_NM`.</span>
+<span class="sd">    :type catalog: dict[str, float] or None</span>
+<span class="sd">    :returns: Tabela com as colunas ``indice``, ``janela``,</span>
+<span class="sd">        ``inicio_nm``, ``fim_nm``, ``centro_nm``, ``linha_mais_proxima``</span>
+<span class="sd">        e ``distancia_nm``.</span>
+<span class="sd">    :rtype: pandas.DataFrame</span>
+<span class="sd">    """</span>
+    <span class="n">windows</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">LEGACY_INDEX_WINDOWS</span> <span class="k">if</span> <span class="n">windows</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">windows</span>
+    <span class="n">catalog</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">LINE_CATALOG_NM</span> <span class="k">if</span> <span class="n">catalog</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">catalog</span>
+    <span class="k">if</span> <span class="n">wavelength</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">wavelength</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">wavelength_grid</span><span class="p">()</span>
+
+    <span class="n">nomes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">catalog</span><span class="p">))</span>
+    <span class="n">valores</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span>
+
+    <span class="n">linhas</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">indice</span><span class="p">,</span> <span class="n">janelas</span> <span class="ow">in</span> <span class="n">windows</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">for</span> <span class="n">papel</span><span class="p">,</span> <span class="p">(</span><span class="n">inicio</span><span class="p">,</span> <span class="n">fim</span><span class="p">)</span> <span class="ow">in</span> <span class="n">janelas</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">centro</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">wavelength</span><span class="p">[</span><span class="n">inicio</span><span class="p">:</span><span class="n">fim</span><span class="p">]))</span>
+            <span class="n">distancias</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">valores</span> <span class="o">-</span> <span class="n">centro</span><span class="p">)</span>
+            <span class="n">j</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">distancias</span><span class="p">))</span>
+            <span class="n">linhas</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="p">{</span>
+                    <span class="s2">"indice"</span><span class="p">:</span> <span class="n">indice</span><span class="p">,</span>
+                    <span class="s2">"janela"</span><span class="p">:</span> <span class="n">papel</span><span class="p">,</span>
+                    <span class="s2">"inicio_nm"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">wavelength</span><span class="p">[</span><span class="n">inicio</span><span class="p">]),</span>
+                    <span class="s2">"fim_nm"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">wavelength</span><span class="p">[</span><span class="n">fim</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]),</span>
+                    <span class="s2">"centro_nm"</span><span class="p">:</span> <span class="n">centro</span><span class="p">,</span>
+                    <span class="s2">"linha_mais_proxima"</span><span class="p">:</span> <span class="n">nomes</span><span class="p">[</span><span class="n">j</span><span class="p">],</span>
+                    <span class="s2">"distancia_nm"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">distancias</span><span class="p">[</span><span class="n">j</span><span class="p">]),</span>
+                <span class="p">}</span>
+            <span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">linhas</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="broadband_features">
+<a class="viewcode-back" href="../../api/features.html#rf_oba_stars.features.broadband_features">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">broadband_features</span><span class="p">(</span>
+    <span class="n">flux</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">wavelength</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">blue_band_nm</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">BLUE_BAND_NM</span><span class="p">,</span>
+    <span class="n">red_band_nm</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">RED_BAND_NM</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Calcula os índices de banda larga: cor e inclinação do contínuo.</span>
+
+<span class="sd">    Todos são medidos sobre o fluxo **não** normalizado, já que a</span>
+<span class="sd">    normalização pelo contínuo destruiria justamente a informação de cor.</span>
+
+<span class="sd">    :param flux: Matriz de fluxos de forma ``(n_estrelas, n_pontos)``.</span>
+<span class="sd">    :type flux: numpy.ndarray</span>
+<span class="sd">    :param wavelength: Grade de comprimentos de onda. Se ``None``, usa a</span>
+<span class="sd">        grade padrão do Gaia.</span>
+<span class="sd">    :type wavelength: numpy.ndarray or None</span>
+<span class="sd">    :param blue_band_nm: Par ``(inicio, fim)``, em nanômetros, da faixa</span>
+<span class="sd">        azul.</span>
+<span class="sd">    :type blue_band_nm: tuple[float, float]</span>
+<span class="sd">    :param red_band_nm: Par ``(inicio, fim)``, em nanômetros, da faixa</span>
+<span class="sd">        vermelha.</span>
+<span class="sd">    :type red_band_nm: tuple[float, float]</span>
+<span class="sd">    :returns: Tabela com as colunas ``flux_blue``, ``flux_red``,</span>
+<span class="sd">        ``blue_red_ratio`` (razão azul/vermelho), ``blue_red_diff``</span>
+<span class="sd">        (diferença, equivalente ao ``'BP-RP'`` do notebook original),</span>
+<span class="sd">        ``blue_red_norm`` (diferença normalizada,</span>
+<span class="sd">        :math:`(azul-verm)/(azul+verm)`), ``color_mag`` (a razão em</span>
+<span class="sd">        magnitudes, :math:`-2{,}5\\log_{10}(azul/verm)`), ``slope`` e</span>
+<span class="sd">        ``slope_norm`` (inclinação dividida pelo fluxo médio).</span>
+<span class="sd">    :rtype: pandas.DataFrame</span>
+
+<span class="sd">    .. note::</span>
+<span class="sd">       ``blue_red_diff`` e ``slope`` são grandezas **absolutas**: seus</span>
+<span class="sd">       valores acompanham o brilho aparente da estrela e, em unidades do</span>
+<span class="sd">       Gaia, ficam na casa de :math:`10^{-14}`. Duas consequências:</span>
+<span class="sd">       carregam mais informação de distância e extinção do que de</span>
+<span class="sd">       temperatura, e caem abaixo do limiar interno do divisor de</span>
+<span class="sd">       árvores do scikit-learn (``FEATURE_THRESHOLD = 1e-7``), que passa</span>
+<span class="sd">       a tratá-las como colunas constantes. Prefira ``color_mag``,</span>
+<span class="sd">       ``blue_red_norm`` e ``slope_norm``, que são adimensionais.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">wavelength</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">wavelength</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">wavelength_grid</span><span class="p">()</span>
+
+    <span class="n">azul_ini</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">wavelength</span><span class="p">,</span> <span class="n">blue_band_nm</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">side</span><span class="o">=</span><span class="s2">"left"</span><span class="p">))</span>
+    <span class="n">azul_fim</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">wavelength</span><span class="p">,</span> <span class="n">blue_band_nm</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">side</span><span class="o">=</span><span class="s2">"left"</span><span class="p">))</span>
+    <span class="n">verm_ini</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">wavelength</span><span class="p">,</span> <span class="n">red_band_nm</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">side</span><span class="o">=</span><span class="s2">"left"</span><span class="p">))</span>
+    <span class="n">verm_fim</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">wavelength</span><span class="p">,</span> <span class="n">red_band_nm</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">side</span><span class="o">=</span><span class="s2">"right"</span><span class="p">))</span>
+
+    <span class="n">blue</span> <span class="o">=</span> <span class="n">band_mean</span><span class="p">(</span><span class="n">flux</span><span class="p">,</span> <span class="n">azul_ini</span><span class="p">,</span> <span class="n">azul_fim</span><span class="p">)</span>
+    <span class="n">red</span> <span class="o">=</span> <span class="n">band_mean</span><span class="p">(</span><span class="n">flux</span><span class="p">,</span> <span class="n">verm_ini</span><span class="p">,</span> <span class="n">verm_fim</span><span class="p">)</span>
+
+    <span class="n">razao</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">divide</span><span class="p">(</span><span class="n">blue</span><span class="p">,</span> <span class="n">red</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">full_like</span><span class="p">(</span><span class="n">blue</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">),</span> <span class="n">where</span><span class="o">=</span><span class="n">red</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">divide</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">invalid</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">):</span>
+        <span class="n">color_mag</span> <span class="o">=</span> <span class="o">-</span><span class="mf">2.5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">razao</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="n">razao</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">))</span>
+
+    <span class="n">soma</span> <span class="o">=</span> <span class="n">blue</span> <span class="o">+</span> <span class="n">red</span>
+    <span class="n">blue_red_norm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">divide</span><span class="p">(</span>
+        <span class="n">blue</span> <span class="o">-</span> <span class="n">red</span><span class="p">,</span> <span class="n">soma</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">full_like</span><span class="p">(</span><span class="n">blue</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">),</span> <span class="n">where</span><span class="o">=</span><span class="n">soma</span> <span class="o">!=</span> <span class="mi">0</span>
+    <span class="p">)</span>
+
+    <span class="n">slope</span> <span class="o">=</span> <span class="p">(</span><span class="n">flux</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">flux</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">])</span> <span class="o">/</span> <span class="p">(</span><span class="n">wavelength</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">wavelength</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="n">escala</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">flux</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">slope_norm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">divide</span><span class="p">(</span>
+        <span class="n">slope</span><span class="p">,</span> <span class="n">escala</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">full_like</span><span class="p">(</span><span class="n">slope</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">),</span> <span class="n">where</span><span class="o">=</span><span class="n">escala</span> <span class="o">!=</span> <span class="mi">0</span>
+    <span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">wavelength</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">wavelength</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+        <span class="p">{</span>
+            <span class="s2">"flux_blue"</span><span class="p">:</span> <span class="n">blue</span><span class="p">,</span>
+            <span class="s2">"flux_red"</span><span class="p">:</span> <span class="n">red</span><span class="p">,</span>
+            <span class="s2">"blue_red_ratio"</span><span class="p">:</span> <span class="n">razao</span><span class="p">,</span>
+            <span class="s2">"blue_red_diff"</span><span class="p">:</span> <span class="n">blue</span> <span class="o">-</span> <span class="n">red</span><span class="p">,</span>
+            <span class="s2">"blue_red_norm"</span><span class="p">:</span> <span class="n">blue_red_norm</span><span class="p">,</span>
+            <span class="s2">"color_mag"</span><span class="p">:</span> <span class="n">color_mag</span><span class="p">,</span>
+            <span class="s2">"slope"</span><span class="p">:</span> <span class="n">slope</span><span class="p">,</span>
+            <span class="s2">"slope_norm"</span><span class="p">:</span> <span class="n">slope_norm</span><span class="p">,</span>
+        <span class="p">}</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="build_feature_table">
+<a class="viewcode-back" href="../../api/features.html#rf_oba_stars.features.build_feature_table">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_feature_table</span><span class="p">(</span>
+    <span class="n">spectra</span><span class="p">:</span> <span class="n">SpectraSet</span><span class="p">,</span>
+    <span class="n">flux_norm</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">diagnostico</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">mode</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"ew"</span><span class="p">,</span>
+    <span class="n">lines</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">DEFAULT_LINES</span><span class="p">,</span>
+    <span class="n">only_reliable_ew</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">half_width_nm</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">LINE_HALF_WIDTH_NM</span><span class="p">,</span>
+    <span class="n">include_broadband</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"color_mag"</span><span class="p">,</span> <span class="s2">"blue_red_ratio"</span><span class="p">),</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Monta a tabela final de atributos, pronta para o aprendizado.</span>
+
+<span class="sd">    :param spectra: Conjunto de espectros já filtrado por qualidade.</span>
+<span class="sd">    :type spectra: SpectraSet</span>
+<span class="sd">    :param flux_norm: Matriz de fluxos normalizados pelo contínuo,</span>
+<span class="sd">        alinhada com ``spectra``.</span>
+<span class="sd">    :type flux_norm: numpy.ndarray</span>
+<span class="sd">    :param diagnostico: Tabela com ``C2`` e ``C3`` devolvida por</span>
+<span class="sd">        :func:`rf_oba_stars.correction.correct_spectra`. Se ``None``,</span>
+<span class="sd">        essas colunas não são incluídas.</span>
+<span class="sd">    :type diagnostico: pandas.DataFrame or None</span>
+<span class="sd">    :param mode: ``'ew'`` (recomendado) mede pseudo-larguras</span>
+<span class="sd">        equivalentes pelo índice de três bandas sobre o fluxo calibrado;</span>
+<span class="sd">        ``'physical'`` mede profundidades de linha sobre o espectro</span>
+<span class="sd">        normalizado pelo contínuo; ``'legacy'`` reproduz as janelas fixas</span>
+<span class="sd">        do notebook original; ``'both'`` combina ``'physical'`` e</span>
+<span class="sd">        ``'legacy'``; ``'all'`` inclui os três conjuntos.</span>
+<span class="sd">    :type mode: str</span>
+<span class="sd">    :param only_reliable_ew: No modo ``'ew'``, restringe aos índices cujas</span>
+<span class="sd">        bandas laterais amostram contínuo aceitável.</span>
+<span class="sd">    :type only_reliable_ew: bool</span>
+<span class="sd">    :param lines: Linhas a medir no modo ``'physical'``.</span>
+<span class="sd">    :type lines: collections.abc.Iterable[str]</span>
+<span class="sd">    :param half_width_nm: Semilargura das janelas de linha, em</span>
+<span class="sd">        nanômetros.</span>
+<span class="sd">    :type half_width_nm: float</span>
+<span class="sd">    :param include_broadband: Colunas de :func:`broadband_features` a</span>
+<span class="sd">        manter na tabela final.</span>
+<span class="sd">    :type include_broadband: collections.abc.Sequence[str]</span>
+<span class="sd">    :returns: Tabela com ``source_id``, os atributos escolhidos e a</span>
+<span class="sd">        coluna alvo ``spectral_type`` na última posição.</span>
+<span class="sd">    :rtype: pandas.DataFrame</span>
+<span class="sd">    :raises ValueError: Se ``mode`` for inválido ou se ``flux_norm`` e</span>
+<span class="sd">        ``spectra`` tiverem tamanhos diferentes.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">flux_norm</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">spectra</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"flux_norm tem </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">flux_norm</span><span class="p">)</span><span class="si">}</span><span class="s2"> linhas e spectra tem </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">spectra</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span>
+        <span class="p">)</span>
+    <span class="n">modos_validos</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"ew"</span><span class="p">,</span> <span class="s2">"physical"</span><span class="p">,</span> <span class="s2">"legacy"</span><span class="p">,</span> <span class="s2">"both"</span><span class="p">,</span> <span class="s2">"all"</span><span class="p">}</span>
+    <span class="k">if</span> <span class="n">mode</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">modos_validos</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"mode='</span><span class="si">{</span><span class="n">mode</span><span class="si">}</span><span class="s2">' inválido; use um de </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">modos_validos</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+
+    <span class="n">partes</span> <span class="o">=</span> <span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"source_id"</span><span class="p">:</span> <span class="n">spectra</span><span class="o">.</span><span class="n">meta</span><span class="p">[</span><span class="s2">"source_id"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()})]</span>
+
+    <span class="k">if</span> <span class="n">mode</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"ew"</span><span class="p">,</span> <span class="s2">"all"</span><span class="p">}:</span>
+        <span class="n">partes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="n">compute_line_indices</span><span class="p">(</span>
+                <span class="n">spectra</span><span class="o">.</span><span class="n">flux</span><span class="p">,</span>
+                <span class="n">spectra</span><span class="o">.</span><span class="n">wavelength</span><span class="p">,</span>
+                <span class="n">only_reliable</span><span class="o">=</span><span class="n">only_reliable_ew</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">mode</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"physical"</span><span class="p">,</span> <span class="s2">"both"</span><span class="p">,</span> <span class="s2">"all"</span><span class="p">}:</span>
+        <span class="n">partes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="n">compute_line_features</span><span class="p">(</span>
+                <span class="n">flux_norm</span><span class="p">,</span> <span class="n">lines</span><span class="p">,</span> <span class="n">half_width_nm</span><span class="p">,</span> <span class="n">spectra</span><span class="o">.</span><span class="n">wavelength</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">mode</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"legacy"</span><span class="p">,</span> <span class="s2">"both"</span><span class="p">,</span> <span class="s2">"all"</span><span class="p">}:</span>
+        <span class="n">partes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">compute_legacy_indices</span><span class="p">(</span><span class="n">flux_norm</span><span class="p">))</span>
+
+    <span class="n">largas</span> <span class="o">=</span> <span class="n">broadband_features</span><span class="p">(</span><span class="n">spectra</span><span class="o">.</span><span class="n">flux</span><span class="p">,</span> <span class="n">spectra</span><span class="o">.</span><span class="n">wavelength</span><span class="p">)</span>
+    <span class="n">partes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">largas</span><span class="p">[</span><span class="nb">list</span><span class="p">(</span><span class="n">include_broadband</span><span class="p">)])</span>
+
+    <span class="k">if</span> <span class="n">diagnostico</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">diagnostico</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">spectra</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"diagnostico tem </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">diagnostico</span><span class="p">)</span><span class="si">}</span><span class="s2"> linhas e spectra tem "</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">spectra</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span>
+            <span class="p">)</span>
+        <span class="n">partes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">diagnostico</span><span class="p">[[</span><span class="s2">"C2"</span><span class="p">,</span> <span class="s2">"C3"</span><span class="p">]]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+
+    <span class="n">partes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+        <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="n">config</span><span class="o">.</span><span class="n">TARGET_COLUMN</span><span class="p">:</span> <span class="n">spectra</span><span class="o">.</span><span class="n">meta</span><span class="p">[</span><span class="n">config</span><span class="o">.</span><span class="n">TARGET_COLUMN</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span>
+            <span class="p">}</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
+
+    <span class="n">tabela</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">partes</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">tabela</span><span class="p">[</span><span class="s2">"source_id"</span><span class="p">]</span> <span class="o">=</span> <span class="n">tabela</span><span class="p">[</span><span class="s2">"source_id"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">tabela</span></div>
+
+
+
+<span class="c1"># ---------------------------------------------------------------------------</span>
+<span class="c1"># Índices de três bandas (pseudo-largura equivalente)</span>
+<span class="c1"># ---------------------------------------------------------------------------</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_band_slice</span><span class="p">(</span>
+    <span class="n">band_nm</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span>
+    <span class="n">wavelength</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">slice</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Converte uma banda em nanômetros na fatia de índices correspondente.</span>
+
+<span class="sd">    :param band_nm: Par ``(inicio, fim)`` em nanômetros, com ``fim``</span>
+<span class="sd">        inclusivo.</span>
+<span class="sd">    :type band_nm: tuple[float, float]</span>
+<span class="sd">    :param wavelength: Grade de comprimentos de onda.</span>
+<span class="sd">    :type wavelength: numpy.ndarray</span>
+<span class="sd">    :returns: Fatia utilizável para indexar o eixo espectral.</span>
+<span class="sd">    :rtype: slice</span>
+<span class="sd">    :raises ValueError: Se a banda não contiver nenhum ponto da grade.</span>
+<span class="sd">    """</span>
+    <span class="n">inicio</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">wavelength</span><span class="p">,</span> <span class="n">band_nm</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">side</span><span class="o">=</span><span class="s2">"left"</span><span class="p">))</span>
+    <span class="n">fim</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">wavelength</span><span class="p">,</span> <span class="n">band_nm</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">side</span><span class="o">=</span><span class="s2">"right"</span><span class="p">))</span>
+
+    <span class="k">if</span> <span class="n">fim</span> <span class="o">&lt;=</span> <span class="n">inicio</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Banda </span><span class="si">{</span><span class="n">band_nm</span><span class="si">}</span><span class="s2"> nm não contém pontos da grade "</span>
+            <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="n">wavelength</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">–</span><span class="si">{</span><span class="n">wavelength</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> nm)."</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="nb">slice</span><span class="p">(</span><span class="n">inicio</span><span class="p">,</span> <span class="n">fim</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="pseudo_continuum">
+<a class="viewcode-back" href="../../api/features.html#rf_oba_stars.features.pseudo_continuum">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">pseudo_continuum</span><span class="p">(</span>
+    <span class="n">flux</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">wavelength</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">blue_band_nm</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span>
+    <span class="n">red_band_nm</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span>
+    <span class="n">target_wavelength</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Traça o pseudo-contínuo local entre duas bandas laterais.</span>
+
+<span class="sd">    O contínuo é a reta que liga o ponto médio de fluxo da banda azul ao</span>
+<span class="sd">    da banda vermelha, avaliada nos comprimentos de onda pedidos — a</span>
+<span class="sd">    definição do sistema Lick/IDS (Worthey et al. 1994; Trager et al.</span>
+<span class="sd">    1998), também adotada nos índices de linha do LAMOST para estrelas OB.</span>
+
+<span class="sd">    Por ser local, dispensa a normalização global pelo contínuo e fica</span>
+<span class="sd">    imune aos erros desse ajuste, que nos espectros XP são reais nas</span>
+<span class="sd">    bordas da faixa espectral.</span>
+
+<span class="sd">    :param flux: Matriz de fluxos de forma ``(n_estrelas, n_pontos)``.</span>
+<span class="sd">    :type flux: numpy.ndarray</span>
+<span class="sd">    :param wavelength: Grade de comprimentos de onda, em nanômetros.</span>
+<span class="sd">    :type wavelength: numpy.ndarray</span>
+<span class="sd">    :param blue_band_nm: Banda lateral azul, em nanômetros.</span>
+<span class="sd">    :type blue_band_nm: tuple[float, float]</span>
+<span class="sd">    :param red_band_nm: Banda lateral vermelha, em nanômetros.</span>
+<span class="sd">    :type red_band_nm: tuple[float, float]</span>
+<span class="sd">    :param target_wavelength: Comprimentos de onda em que avaliar a reta.</span>
+<span class="sd">        Se ``None``, usa a grade inteira.</span>
+<span class="sd">    :type target_wavelength: numpy.ndarray or None</span>
+<span class="sd">    :returns: Matriz de forma ``(n_estrelas, len(target_wavelength))`` com</span>
+<span class="sd">        o pseudo-contínuo de cada estrela.</span>
+<span class="sd">    :rtype: numpy.ndarray</span>
+<span class="sd">    """</span>
+    <span class="n">fatia_azul</span> <span class="o">=</span> <span class="n">_band_slice</span><span class="p">(</span><span class="n">blue_band_nm</span><span class="p">,</span> <span class="n">wavelength</span><span class="p">)</span>
+    <span class="n">fatia_verm</span> <span class="o">=</span> <span class="n">_band_slice</span><span class="p">(</span><span class="n">red_band_nm</span><span class="p">,</span> <span class="n">wavelength</span><span class="p">)</span>
+
+    <span class="n">lam_azul</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">wavelength</span><span class="p">[</span><span class="n">fatia_azul</span><span class="p">]))</span>
+    <span class="n">lam_verm</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">wavelength</span><span class="p">[</span><span class="n">fatia_verm</span><span class="p">]))</span>
+
+    <span class="n">f_azul</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">flux</span><span class="p">[:,</span> <span class="n">fatia_azul</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)[:,</span> <span class="kc">None</span><span class="p">]</span>
+    <span class="n">f_verm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">flux</span><span class="p">[:,</span> <span class="n">fatia_verm</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)[:,</span> <span class="kc">None</span><span class="p">]</span>
+
+    <span class="n">alvo</span> <span class="o">=</span> <span class="n">wavelength</span> <span class="k">if</span> <span class="n">target_wavelength</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">target_wavelength</span>
+    <span class="n">peso</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">alvo</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span> <span class="o">-</span> <span class="n">lam_azul</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">lam_verm</span> <span class="o">-</span> <span class="n">lam_azul</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">f_azul</span> <span class="o">+</span> <span class="p">(</span><span class="n">f_verm</span> <span class="o">-</span> <span class="n">f_azul</span><span class="p">)</span> <span class="o">*</span> <span class="n">peso</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:]</span></div>
+
+
+
+<div class="viewcode-block" id="line_index">
+<a class="viewcode-back" href="../../api/features.html#rf_oba_stars.features.line_index">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">line_index</span><span class="p">(</span>
+    <span class="n">flux</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">wavelength</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">central_band_nm</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mf">478.0</span><span class="p">,</span> <span class="mf">494.0</span><span class="p">),</span>
+    <span class="n">blue_band_nm</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mf">462.0</span><span class="p">,</span> <span class="mf">472.0</span><span class="p">),</span>
+    <span class="n">red_band_nm</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mf">500.0</span><span class="p">,</span> <span class="mf">512.0</span><span class="p">),</span>
+    <span class="n">unit</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"angstrom"</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Mede a pseudo-largura equivalente de uma feição espectral.</span>
+
+<span class="sd">    Implementa o índice de três bandas do sistema Lick/IDS:</span>
+
+<span class="sd">    .. math::</span>
+
+<span class="sd">       W = \\int_{\\lambda_1}^{\\lambda_2}</span>
+<span class="sd">           \\left[1 - \\frac{F(\\lambda)}{F_C(\\lambda)}\\right] d\\lambda</span>
+
+<span class="sd">    onde :math:`F_C` é o pseudo-contínuo de :func:`pseudo_continuum`.</span>
+<span class="sd">    Valores positivos indicam absorção; negativos, emissão.</span>
+
+<span class="sd">    Ao contrário de :func:`line_depth`, este índice **não** requer que o</span>
+<span class="sd">    espectro tenha sido normalizado pelo contínuo — o contínuo é definido</span>
+<span class="sd">    localmente pelas próprias bandas laterais. Passe o fluxo calibrado.</span>
+
+<span class="sd">    :param flux: Matriz de fluxos de forma ``(n_estrelas, n_pontos)``.</span>
+<span class="sd">    :type flux: numpy.ndarray</span>
+<span class="sd">    :param wavelength: Grade de comprimentos de onda. Se ``None``, usa a</span>
+<span class="sd">        grade padrão do Gaia.</span>
+<span class="sd">    :type wavelength: numpy.ndarray or None</span>
+<span class="sd">    :param central_band_nm: Banda central sobre a feição, em nanômetros.</span>
+<span class="sd">    :type central_band_nm: tuple[float, float]</span>
+<span class="sd">    :param blue_band_nm: Banda lateral azul, em nanômetros.</span>
+<span class="sd">    :type blue_band_nm: tuple[float, float]</span>
+<span class="sd">    :param red_band_nm: Banda lateral vermelha, em nanômetros.</span>
+<span class="sd">    :type red_band_nm: tuple[float, float]</span>
+<span class="sd">    :param unit: ``'angstrom'`` (padrão, convenção da literatura) ou</span>
+<span class="sd">        ``'nm'``.</span>
+<span class="sd">    :type unit: str</span>
+<span class="sd">    :returns: Vetor de pseudo-larguras equivalentes, uma por estrela.</span>
+<span class="sd">    :rtype: numpy.ndarray</span>
+<span class="sd">    :raises ValueError: Se ``unit`` for inválido ou alguma banda estiver</span>
+<span class="sd">        fora da grade.</span>
+
+<span class="sd">    .. rubric:: Exemplo</span>
+
+<span class="sd">    .. code-block:: python</span>
+
+<span class="sd">        &gt;&gt;&gt; w = line_index(flux, central_band_nm=(478, 494),</span>
+<span class="sd">        ...                blue_band_nm=(462, 472),</span>
+<span class="sd">        ...                red_band_nm=(500, 512))</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">unit</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"angstrom"</span><span class="p">,</span> <span class="s2">"nm"</span><span class="p">}:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unit='</span><span class="si">{</span><span class="n">unit</span><span class="si">}</span><span class="s2">' inválido; use 'angstrom' ou 'nm'."</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">wavelength</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">wavelength</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">wavelength_grid</span><span class="p">()</span>
+
+    <span class="n">fatia</span> <span class="o">=</span> <span class="n">_band_slice</span><span class="p">(</span><span class="n">central_band_nm</span><span class="p">,</span> <span class="n">wavelength</span><span class="p">)</span>
+    <span class="n">lam</span> <span class="o">=</span> <span class="n">wavelength</span><span class="p">[</span><span class="n">fatia</span><span class="p">]</span>
+
+    <span class="n">continuo</span> <span class="o">=</span> <span class="n">pseudo_continuum</span><span class="p">(</span>
+        <span class="n">flux</span><span class="p">,</span> <span class="n">wavelength</span><span class="p">,</span> <span class="n">blue_band_nm</span><span class="p">,</span> <span class="n">red_band_nm</span><span class="p">,</span> <span class="n">target_wavelength</span><span class="o">=</span><span class="n">lam</span>
+    <span class="p">)</span>
+
+    <span class="n">razao</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">divide</span><span class="p">(</span>
+        <span class="n">flux</span><span class="p">[:,</span> <span class="n">fatia</span><span class="p">],</span>
+        <span class="n">continuo</span><span class="p">,</span>
+        <span class="n">out</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">full_like</span><span class="p">(</span><span class="n">continuo</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">),</span>
+        <span class="n">where</span><span class="o">=</span><span class="n">continuo</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">passo</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">wavelength</span><span class="p">)))</span>
+    <span class="n">largura</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">razao</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">passo</span>
+
+    <span class="k">return</span> <span class="n">largura</span> <span class="o">*</span> <span class="mf">10.0</span> <span class="k">if</span> <span class="n">unit</span> <span class="o">==</span> <span class="s2">"angstrom"</span> <span class="k">else</span> <span class="n">largura</span></div>
+
+
+
+<div class="viewcode-block" id="compute_line_indices">
+<a class="viewcode-back" href="../../api/features.html#rf_oba_stars.features.compute_line_indices">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">compute_line_indices</span><span class="p">(</span>
+    <span class="n">flux</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">wavelength</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">bands</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">only_reliable</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">unit</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"angstrom"</span><span class="p">,</span>
+    <span class="n">prefix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"ew_"</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Calcula a pseudo-largura equivalente de várias feições de uma vez.</span>
+
+<span class="sd">    :param flux: Matriz de fluxos calibrados, **sem** normalização pelo</span>
+<span class="sd">        contínuo.</span>
+<span class="sd">    :type flux: numpy.ndarray</span>
+<span class="sd">    :param wavelength: Grade de comprimentos de onda. Se ``None``, usa a</span>
+<span class="sd">        grade padrão do Gaia.</span>
+<span class="sd">    :type wavelength: numpy.ndarray or None</span>
+<span class="sd">    :param bands: Definição das bandas, no formato de</span>
+<span class="sd">        :data:`rf_oba_stars.config.LINE_BANDS`. Se ``None``, usa o padrão.</span>
+<span class="sd">    :type bands: dict or None</span>
+<span class="sd">    :param only_reliable: Se ``True``, mede apenas os índices marcados</span>
+<span class="sd">        como confiáveis, isto é, aqueles cujas bandas laterais amostram</span>
+<span class="sd">        contínuo aceitável.</span>
+<span class="sd">    :type only_reliable: bool</span>
+<span class="sd">    :param unit: Unidade das larguras, repassada a :func:`line_index`.</span>
+<span class="sd">    :type unit: str</span>
+<span class="sd">    :param prefix: Prefixo dos nomes das colunas.</span>
+<span class="sd">    :type prefix: str</span>
+<span class="sd">    :returns: Tabela com uma coluna ``'&lt;prefix&gt;&lt;feição&gt;'`` por índice.</span>
+<span class="sd">    :rtype: pandas.DataFrame</span>
+<span class="sd">    """</span>
+    <span class="n">bands</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">LINE_BANDS</span> <span class="k">if</span> <span class="n">bands</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">bands</span>
+    <span class="k">if</span> <span class="n">wavelength</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">wavelength</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">wavelength_grid</span><span class="p">()</span>
+
+    <span class="n">colunas</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">nome</span><span class="p">,</span> <span class="n">definicao</span> <span class="ow">in</span> <span class="n">bands</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">only_reliable</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">definicao</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"confiavel"</span><span class="p">,</span> <span class="kc">True</span><span class="p">):</span>
+            <span class="k">continue</span>
+        <span class="n">colunas</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prefix</span><span class="si">}{</span><span class="n">nome</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="o">=</span> <span class="n">line_index</span><span class="p">(</span>
+            <span class="n">flux</span><span class="p">,</span>
+            <span class="n">wavelength</span><span class="p">,</span>
+            <span class="n">central_band_nm</span><span class="o">=</span><span class="n">definicao</span><span class="p">[</span><span class="s2">"central"</span><span class="p">],</span>
+            <span class="n">blue_band_nm</span><span class="o">=</span><span class="n">definicao</span><span class="p">[</span><span class="s2">"azul"</span><span class="p">],</span>
+            <span class="n">red_band_nm</span><span class="o">=</span><span class="n">definicao</span><span class="p">[</span><span class="s2">"vermelha"</span><span class="p">],</span>
+            <span class="n">unit</span><span class="o">=</span><span class="n">unit</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">colunas</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="band_shift_scan">
+<a class="viewcode-back" href="../../api/features.html#rf_oba_stars.features.band_shift_scan">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">band_shift_scan</span><span class="p">(</span>
+    <span class="n">flux</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">labels</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">band_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">shifts_nm</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="o">-</span><span class="mf">8.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">6.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">4.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">,</span> <span class="mf">6.0</span><span class="p">,</span> <span class="mf">8.0</span><span class="p">),</span>
+    <span class="n">wavelength</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">bands</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">shift_sidebands</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Testa a sensibilidade de um índice ao deslocamento da banda central.</span>
+
+<span class="sd">    Diagnóstico proposto para validar o posicionamento das bandas sem</span>
+<span class="sd">    depender de inspeção visual. Um índice bem centrado sobre a feição</span>
+<span class="sd">    apresenta **máximo local** de profundidade em deslocamento zero; um</span>
+<span class="sd">    índice mal posicionado varia monotonicamente, sinal de que está</span>
+<span class="sd">    medindo a asa de outra linha ou o contínuo.</span>
+
+<span class="sd">    A coluna ``contraste`` traz a diferença entre a maior e a menor média</span>
+<span class="sd">    de classe — o diagnóstico de centragem propriamente dito, que atinge</span>
+<span class="sd">    o máximo quando a banda cobre a feição. A coluna ``separacao``</span>
+<span class="sd">    normaliza essa diferença pelo desvio padrão combinado das classes</span>
+<span class="sd">    extremas; ela mede poder discriminante, mas **não** serve para</span>
+<span class="sd">    centrar a banda, porque cresce quando a dispersão cai mesmo com o</span>
+<span class="sd">    índice medindo cada vez menos sinal.</span>
+
+<span class="sd">    :param flux: Matriz de fluxos calibrados.</span>
+<span class="sd">    :type flux: numpy.ndarray</span>
+<span class="sd">    :param labels: Classe espectral de cada estrela.</span>
+<span class="sd">    :type labels: collections.abc.Sequence[str]</span>
+<span class="sd">    :param band_name: Nome do índice em ``bands``.</span>
+<span class="sd">    :type band_name: str</span>
+<span class="sd">    :param shifts_nm: Deslocamentos a aplicar, em nanômetros.</span>
+<span class="sd">    :type shifts_nm: collections.abc.Sequence[float]</span>
+<span class="sd">    :param wavelength: Grade de comprimentos de onda.</span>
+<span class="sd">    :type wavelength: numpy.ndarray or None</span>
+<span class="sd">    :param bands: Definição das bandas. Se ``None``, usa o padrão.</span>
+<span class="sd">    :type bands: dict or None</span>
+<span class="sd">    :param shift_sidebands: Se ``True``, desloca também as bandas</span>
+<span class="sd">        laterais, mantendo a geometria do índice; se ``False``, move</span>
+<span class="sd">        apenas a banda central.</span>
+<span class="sd">    :type shift_sidebands: bool</span>
+<span class="sd">    :returns: Tabela com ``deslocamento_nm``, ``centro_nm``, a média do</span>
+<span class="sd">        índice por classe, ``contraste`` e ``separacao``.</span>
+<span class="sd">    :rtype: pandas.DataFrame</span>
+<span class="sd">    :raises KeyError: Se ``band_name`` não constar de ``bands``.</span>
+<span class="sd">    """</span>
+    <span class="n">bands</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">LINE_BANDS</span> <span class="k">if</span> <span class="n">bands</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">bands</span>
+    <span class="k">if</span> <span class="n">band_name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">bands</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Índice '</span><span class="si">{</span><span class="n">band_name</span><span class="si">}</span><span class="s2">' ausente. Disponíveis: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">bands</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">wavelength</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">wavelength</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">wavelength_grid</span><span class="p">()</span>
+
+    <span class="n">definicao</span> <span class="o">=</span> <span class="n">bands</span><span class="p">[</span><span class="n">band_name</span><span class="p">]</span>
+    <span class="n">labels</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">labels</span><span class="p">)</span>
+
+    <span class="n">linhas</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">deslocamento</span> <span class="ow">in</span> <span class="n">shifts_nm</span><span class="p">:</span>
+        <span class="n">central</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">v</span> <span class="o">+</span> <span class="n">deslocamento</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">definicao</span><span class="p">[</span><span class="s2">"central"</span><span class="p">])</span>
+        <span class="n">azul</span> <span class="o">=</span> <span class="n">definicao</span><span class="p">[</span><span class="s2">"azul"</span><span class="p">]</span>
+        <span class="n">vermelha</span> <span class="o">=</span> <span class="n">definicao</span><span class="p">[</span><span class="s2">"vermelha"</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">shift_sidebands</span><span class="p">:</span>
+            <span class="n">azul</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">v</span> <span class="o">+</span> <span class="n">deslocamento</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">azul</span><span class="p">)</span>
+            <span class="n">vermelha</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">v</span> <span class="o">+</span> <span class="n">deslocamento</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">vermelha</span><span class="p">)</span>
+
+        <span class="n">valores</span> <span class="o">=</span> <span class="n">line_index</span><span class="p">(</span>
+            <span class="n">flux</span><span class="p">,</span> <span class="n">wavelength</span><span class="p">,</span>
+            <span class="n">central_band_nm</span><span class="o">=</span><span class="n">central</span><span class="p">,</span> <span class="n">blue_band_nm</span><span class="o">=</span><span class="n">azul</span><span class="p">,</span> <span class="n">red_band_nm</span><span class="o">=</span><span class="n">vermelha</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="n">registro</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"deslocamento_nm"</span><span class="p">:</span> <span class="n">deslocamento</span><span class="p">,</span>
+            <span class="s2">"centro_nm"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">central</span><span class="p">)),</span>
+        <span class="p">}</span>
+        <span class="k">for</span> <span class="n">classe</span> <span class="ow">in</span> <span class="n">config</span><span class="o">.</span><span class="n">CLASS_ORDER</span><span class="p">:</span>
+            <span class="n">mask</span> <span class="o">=</span> <span class="n">labels</span> <span class="o">==</span> <span class="n">classe</span>
+            <span class="n">registro</span><span class="p">[</span><span class="sa">f</span><span class="s2">"media_</span><span class="si">{</span><span class="n">classe</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nanmean</span><span class="p">(</span><span class="n">valores</span><span class="p">[</span><span class="n">mask</span><span class="p">]))</span> <span class="k">if</span> <span class="n">mask</span><span class="o">.</span><span class="n">any</span><span class="p">()</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+            <span class="p">)</span>
+
+        <span class="n">medias</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">registro</span><span class="p">[</span><span class="sa">f</span><span class="s2">"media_</span><span class="si">{</span><span class="n">c</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span>
+            <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">config</span><span class="o">.</span><span class="n">CLASS_ORDER</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">registro</span><span class="p">[</span><span class="sa">f</span><span class="s2">"media_</span><span class="si">{</span><span class="n">c</span><span class="si">}</span><span class="s2">"</span><span class="p">])</span>
+        <span class="p">]</span>
+        <span class="n">registro</span><span class="p">[</span><span class="s2">"contraste"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="nb">float</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">medias</span><span class="p">)</span> <span class="o">-</span> <span class="nb">min</span><span class="p">(</span><span class="n">medias</span><span class="p">))</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">medias</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+        <span class="p">)</span>
+
+        <span class="n">mask_a</span><span class="p">,</span> <span class="n">mask_o</span> <span class="o">=</span> <span class="n">labels</span> <span class="o">==</span> <span class="s2">"A"</span><span class="p">,</span> <span class="n">labels</span> <span class="o">==</span> <span class="s2">"O"</span>
+        <span class="k">if</span> <span class="n">mask_a</span><span class="o">.</span><span class="n">any</span><span class="p">()</span> <span class="ow">and</span> <span class="n">mask_o</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+            <span class="n">dp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span>
+                <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nanvar</span><span class="p">(</span><span class="n">valores</span><span class="p">[</span><span class="n">mask_a</span><span class="p">])</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">nanvar</span><span class="p">(</span><span class="n">valores</span><span class="p">[</span><span class="n">mask_o</span><span class="p">]))</span>
+            <span class="p">)</span>
+            <span class="n">registro</span><span class="p">[</span><span class="s2">"separacao"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span>
+                <span class="nb">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nanmean</span><span class="p">(</span><span class="n">valores</span><span class="p">[</span><span class="n">mask_a</span><span class="p">])</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">nanmean</span><span class="p">(</span><span class="n">valores</span><span class="p">[</span><span class="n">mask_o</span><span class="p">]))</span> <span class="o">/</span> <span class="n">dp</span>
+            <span class="p">)</span> <span class="k">if</span> <span class="n">dp</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+
+        <span class="n">linhas</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">registro</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">linhas</span><span class="p">)</span></div>
+
+</pre></div>
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          
+          
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, Beatriz Helena e Silva Pinto
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer no-toc">
+      
+      
+      
+    </aside>
+  </div>
+</div><script src="../../_static/documentation_options.js?v=ed8c9599"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../../_static/translations.js?v=71a39b36"></script>
+    </body>
+</html>
